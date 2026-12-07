@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>SCIENCEVERSE — Explore. Experimente. Descubra.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080d19;
+  --panel: #101a2b;
+  --panel2: #142137;
+  --line: rgba(148,178,219,.13);
+  --text: #edf5ff;
+  --muted: #8fa3bd;
+  --cyan: #48dff5;
+  --purple: #9b82ff;
+  --green: #5ee0ad;
+  --orange: #ffbd70;
+  --danger: #ff758c;
+  --side: 258px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 80% 0%,rgba(54,91,155,.16),transparent 32%),var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,input,select,textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--side);
+  background: rgba(10,17,30,.96);
+  border-right: 1px solid var(--line);
+  padding: 24px 16px;
+  overflow-y: auto;
+  z-index: 20;
+  backdrop-filter: blur(20px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 10px 28px;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,var(--cyan),var(--purple));
+  display: grid;
+  place-items: center;
+  color: #07101d;
+  font-size: 21px;
+  font-weight: 900;
+  box-shadow: 0 0 25px #48dff533;
+}
+
+.brand strong {
+  font: 700 18px 'Space Grotesk';
+  letter-spacing: 1px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+.nav-label {
+  color: #637892;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  padding: 17px 12px 8px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  margin: 3px 0;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #9cafc8;
+  text-align: left;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: linear-gradient(90deg,#48dff51c,#9b82ff0b);
+  border-color: #48dff52b;
+  color: #effaff;
+}
+
+.nav-btn.active {
+  box-shadow: inset 3px 0 var(--cyan);
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.side-footer {
+  margin: 25px 5px 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #111d30;
+}
+
+.side-footer b {
+  font-size: 12px;
+}
+
+.side-footer p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+
+.main {
+  margin-left: var(--side);
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  border-bottom: 1px solid var(--line);
+  background: #080d19c9;
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search-wrap {
+  position: relative;
+  width: min(440px,55%);
+}
+
+.search-wrap input {
+  width: 100%;
+  background: #111c2d;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 14px 11px 39px;
+  color: var(--text);
+  outline: none;
+}
+
+.search-wrap input:focus,
+.field:focus,
+textarea:focus,
+select:focus {
+  border-color: #48dff588;
+  box-shadow: 0 0 0 3px #48dff511;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  color: var(--muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #111c2d;
+  color: #b9cce3;
+}
+
+.avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#48dff5,#9b82ff);
+  color: #09111e;
+  font-weight: 800;
+}
+
+.content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 32px 36px 70px;
+}
+
+.page {
+  display: none;
+  animation: fade .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.page-title {
+  font: 700 clamp(26px,3vw,36px) 'Space Grotesk';
+  margin: 8px 0 7px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid #48dff52b;
+  border-radius: 20px;
+  background: linear-gradient(115deg,#142c43 0%,#18213e 55%,#251e48 100%);
+  margin-bottom: 24px;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid #69e9ff2c;
+  border-radius: 50%;
+  right: 7%;
+  top: -155px;
+  box-shadow: 0 0 0 28px #69e9ff08,0 0 0 58px #69e9ff06,0 0 70px #48dff51a;
+}
+
+.hero h1 {
+  font: 700 clamp(27px,4vw,43px) 'Space Grotesk';
+  max-width: 650px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #b6c8df;
+  max-width: 600px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 15px;
+  background: #17263b;
+  color: #dbeaff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: #48dff588;
+}
+
+.btn.primary {
+  background: linear-gradient(110deg,var(--cyan),#8c9cff);
+  color: #07121e;
+  border: 0;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn.danger {
+  color: var(--danger);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  margin: 20px 0 27px;
+}
+
+.stat,
+.card,
+.tool-card,
+.element-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,#111d30,#0e1727);
+  border-radius: 15px;
+}
+
+.stat {
+  padding: 17px;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat-icon {
+  font-size: 18px;
+}
+
+.stat strong {
+  display: block;
+  font: 700 26px 'Space Grotesk';
+  margin: 10px 0 3px;
+}
+
+.stat small {
+  color: #6f89a8;
+  font-size: 10px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin: 27px 0 14px;
+}
+
+.section-head h2 {
+  font: 600 18px 'Space Grotesk';
+  margin: 0 0 4px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.module-card {
+  padding: 18px;
+  min-height: 165px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.module-card:hover,
+.tool-card:hover {
+  transform: translateY(-3px);
+  border-color: #48dff55c;
+}
+
+.module-card .big-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #48dff51a;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.module-card h3 {
+  font: 600 15px 'Space Grotesk';
+  margin: 0 0 6px;
+}
+
+.module-card p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.module-card .arrow {
+  position: absolute;
+  right: 17px;
+  top: 18px;
+  color: #6e8aa9;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 15px;
+}
+
+.card {
+  padding: 19px;
+}
+
+.card h3 {
+  font: 600 15px 'Space Grotesk';
+  margin: 0 0 6px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.quick-list {
+  display: grid;
+  gap: 9px;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #111c2b;
+  cursor: pointer;
+}
+
+.quick-item span:first-child {
+  font-size: 19px;
+}
+
+.quick-item b {
+  font-size: 12px;
+}
+
+.quick-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 19px 0;
+}
+
+.field,
+select,
+textarea {
+  background: #0b1423;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 10px 11px;
+  outline: none;
+  font-size: 12px;
+  width: 100%;
+}
+
+.field {
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.form-group {
+  display: grid;
+  gap: 6px;
+}
+
+.form-group label {
+  color: #9eb2cc;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.form-group.full {
+  grid-column: 1/-1;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 95px;
+  line-height: 1.6;
+}
+
+.result {
+  border: 1px solid #48dff533;
+  background: #48dff50d;
+  border-radius: 11px;
+  padding: 14px;
+  margin-top: 13px;
+  color: #dffaff;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 5px 9px;
+  color: #9fb4cf;
+  font-size: 10px;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 11px;
+}
+
+th,td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: #8fa9c7;
+  background: #111d30;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+td {
+  color: #c8d7e9;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #48dff508;
+}
+
+.periodic {
+  display: grid;
+  grid-template-columns: repeat(18,minmax(35px,1fr));
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.element {
+  min-width: 35px;
+  aspect-ratio: 1/1;
+  border: 1px solid #48dff52b;
+  border-radius: 6px;
+  background: #11263a;
+  color: #eafaff;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: .15s;
+}
+
+.element:hover {
+  transform: scale(1.08);
+  border-color: var(--cyan);
+  z-index: 1;
+}
+
+.element .num {
+  font-size: 8px;
+  color: #92a9c3;
+}
+
+.element b {
+  font: 700 14px 'Space Grotesk';
+  text-align: center;
+}
+
+.element small {
+  font-size: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.element.empty {
+  visibility: hidden;
+}
+
+.cat-nonmetal { background: #153b3b; }
+.cat-noble { background: #26345b; }
+.cat-alkali { background: #4b2d46; }
+.cat-alkaline { background: #4c3c2a; }
+.cat-transition { background: #263d57; }
+.cat-metalloid { background: #34452e; }
+.cat-halogen { background: #493d26; }
+.cat-post { background: #3b3152; }
+.cat-lanthanide { background: #3c3152; }
+.cat-actinide { background: #523344; }
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 13px;
+}
+
+.tool-card {
+  padding: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tool-card .tool-icon {
+  font-size: 22px;
+}
+
+.tool-card h3 {
+  font: 600 13px 'Space Grotesk';
+  margin: 10px 0 5px;
+}
+
+.tool-card p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.planet {
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.planet .orb {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  box-shadow: inset -12px -8px 20px #0008,0 0 30px #48dff522;
+}
+
+.planet h3 {
+  font: 600 13px 'Space Grotesk';
+  margin: 0 0 4px;
+}
+
+.planet small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 99px;
+  background: #23334a;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  border-radius: 99px;
+}
+
+.note {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #111c2b;
+  margin: 9px 0;
+}
+
+.note h4 {
+  margin: 0 0 5px;
+  font-size: 12px;
+}
+
+.note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+/* Catálogos científicos */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.catalog-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,#111d30,#0e1727);
+  border-radius: 14px;
+  padding: 17px;
+}
+
+.catalog-card h3 {
+  font: 600 15px 'Space Grotesk';
+  margin: 9px 0;
+}
+
+.catalog-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tagline {
+  color: var(--cyan);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-copy p {
+  line-height: 1.8;
+  color: #c6d7ea;
+  font-size: 13px;
+}
+
+.detail-copy h4 {
+  color: var(--cyan);
+  margin: 20px 0 5px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #020610c9;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal {
+  width: min(680px,100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #101b2d;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 80px #0008;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.modal-header h2 {
+  font: 600 20px 'Space Grotesk';
+  margin: 0;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #142b3c;
+  color: #eaffff;
+  border: 1px solid #48dff555;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-size: 12px;
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .2s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media(max-width:1050px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: .25s;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main {
+    margin-left: 0;
+  }
+  .mobile-menu {
+    display: block;
+  }
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .content {
+    padding: 22px 16px 50px;
+  }
+  .topbar {
+    padding: 0 16px;
+  }
+  .grid,
+  .tool-grid,
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .planet-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-group.full {
+    grid-column: auto;
+  }
+  .search-wrap {
+    width: 65%;
+  }
+  .hero {
+    padding: 23px;
+  }
+}
+
+@media(max-width:420px) {
+  .stats {
+    gap: 8px;
+  }
+  .stat {
+    padding: 12px;
+  }
+  .stat strong {
+    font-size: 21px;
+  }
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .planet-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">✦</div>
+    <div>
+      <strong>SCIENCEVERSE</strong>
+      <small>EXPLORE • EXPERIMENTE • DESCUBRA</small>
+    </div>
+  </div>
+
+  <div class="nav-label">PLATAFORMA</div>
+  <button class="nav-btn active" data-page="home">⌂ Visão geral</button>
+  <button class="nav-btn" data-page="physics">⚛ Física interativa</button>
+  <button class="nav-btn" data-page="chemistry">⚗ Química completa</button>
+  <button class="nav-btn" data-page="astronomy">🪐 Astronomia</button>
+  <button class="nav-btn" data-page="biology">🧬 Biologia</button>
+  <button class="nav-btn" data-page="earth">🌎 Ciências da Terra</button>
+  <button class="nav-btn" data-page="math">∑ Matemática científica</button>
+
+  <div class="nav-label">EXPLORAÇÃO</div>
+  <button class="nav-btn" data-page="lab">🧪 Laboratório virtual</button>
+  <button class="nav-btn" data-page="journal">📓 Diário científico</button>
+  <button class="nav-btn" data-page="library">📚 Biblioteca</button>
+  <button class="nav-btn" data-page="academy">🎓 Academia</button>
+  <button class="nav-btn" data-page="community">🔭 Comunidade</button>
+
+  <div class="nav-label">PESSOAL</div>
+  <button class="nav-btn" data-page="favorites">☆ Favoritos</button>
+  <button class="nav-btn" data-page="profile">◉ Meu perfil</button>
+
+  <div class="side-footer">
+    <b>✦ Conhecimento sem limites</b>
+    <p>Explore o universo da ciência, teste ideias e transforme curiosidade em conhecimento.</p>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="globalSearch" placeholder="Pesquisar conceitos, elementos, planetas...">
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="randomBtn" title="Descoberta aleatória">✧</button>
+    <button class="icon-btn" id="themeInfo" title="Sobre">ⓘ</button>
+    <div class="avatar" id="avatarTop">S</div>
+  </div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="page-home">
+  <div class="eyebrow">CENTRO DE EXPLORAÇÃO CIENTÍFICA</div>
+  <h1 class="page-title">Bem-vindo ao SCIENCEVERSE</h1>
+  <p class="sub">Um universo de conhecimento, experiências e descobertas.</p>
+
+  <div class="hero">
+    <div class="eyebrow">EXPLORE O DESCONHECIDO</div>
+    <h1>A ciência começa com uma pergunta.</h1>
+    <p>Explore o espaço, investigue a vida, compreenda nosso planeta e descubra como as leis da natureza conectam tudo ao nosso redor.</p>
+    <div class="hero-actions">
+      <button class="btn primary" data-go="astronomy">Explorar astronomia</button>
+      <button class="btn ghost" data-go="library">Abrir biblioteca</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-top">Áreas científicas <span>✦</span></div>
+      <strong>8</strong>
+      <small>Grandes campos de estudo</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Elementos químicos <span>⚛</span></div>
+      <strong>118</strong>
+      <small>Tabela periódica completa</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Descobertas <span>🔭</span></div>
+      <strong id="discoveryCount">0</strong>
+      <small>Registros pessoais</small>
+    </div>
+    <div class="stat">
+      <div class="stat-top">Favoritos <span>☆</span></div>
+      <strong id="favoriteCount">0</strong>
+      <small>Conteúdos salvos</small>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Áreas de conhecimento</h2>
+      <p>Escolha um campo e comece sua exploração.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card module-card" data-go="physics">
+      <div class="big-icon">⚛</div>
+      <span class="arrow">↗</span>
+      <h3>Física</h3>
+      <p>Movimento, forças, energia, eletricidade, ondas e universo.</p>
+    </article>
+    <article class="card module-card" data-go="chemistry">
+      <div class="big-icon">🧪</div>
+      <span class="arrow">↗</span>
+      <h3>Química</h3>
+      <p>Átomos, moléculas, reações, tabela periódica e matéria.</p>
+    </article>
+    <article class="card module-card" data-go="astronomy">
+      <div class="big-icon">🪐</div>
+      <span class="arrow">↗</span>
+      <h3>Astronomia</h3>
+      <p>Estrelas, planetas, galáxias, nebulosas e buracos negros.</p>
+    </article>
+    <article class="card module-card" data-go="biology">
+      <div class="big-icon">🧬</div>
+      <span class="arrow">↗</span>
+      <h3>Biologia</h3>
+      <p>Células, genética, evolução, organismos e ecossistemas.</p>
+    </article>
+    <article class="card module-card" data-go="earth">
+      <div class="big-icon">🌎</div>
+      <span class="arrow">↗</span>
+      <h3>Ciências da Terra</h3>
+      <p>Geologia, oceanos, atmosfera, clima e dinâmica planetária.</p>
+    </article>
+    <article class="card module-card" data-go="library">
+      <div class="big-icon">📚</div>
+      <span class="arrow">↗</span>
+      <h3>Biblioteca</h3>
+      <p>Uma coleção de materiais para estudar e aprofundar conhecimentos.</p>
+    </article>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Atalhos de exploração</h2>
+      <p>Ferramentas para aprender colocando a ciência em prática.</p>
+    </div>
+  </div>
+
+  <div class="tool-grid">
+    <article class="tool-card" data-go="lab">
+      <div class="tool-icon">🧫</div>
+      <h3>Laboratório virtual</h3>
+      <p>Realize cálculos e experimentos didáticos.</p>
+    </article>
+    <article class="tool-card" data-go="journal">
+      <div class="tool-icon">📓</div>
+      <h3>Diário científico</h3>
+      <p>Registre perguntas, hipóteses e resultados.</p>
+    </article>
+    <article class="tool-card" data-go="academy">
+      <div class="tool-icon">🎓</div>
+      <h3>Academia</h3>
+      <p>Teste seus conhecimentos com perguntas.</p>
+    </article>
+  </div>
+</section>
+
+<section class="page" id="page-physics">
+  <div class="eyebrow">CIÊNCIAS DA NATUREZA / FÍSICA</div>
+  <h1 class="page-title">Física interativa</h1>
+  <p class="sub">Explore as leis que descrevem o movimento, a energia e as interações da natureza.</p>
+
+  <div class="section-head">
+    <div>
+      <h2>Calculadora de força</h2>
+      <p>Segunda lei de Newton: F = m × a.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Massa (kg)</label>
+        <input class="field" id="forceMass" type="number" value="10" min="0">
+      </div>
+      <div class="form-group">
+        <label>Aceleração (m/s²)</label>
+        <input class="field" id="forceAccel" type="number" value="2" min="0">
+      </div>
+    </div>
+    <button class="btn primary" id="calcForce" style="margin-top:12px">Calcular força</button>
+    <div class="result" id="forceResult">Resultado: —</div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Energia cinética</h2>
+      <p>Ec = ½ × m × v².</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Massa (kg)</label>
+        <input class="field" id="energyMass" type="number" value="5" min="0">
+      </div>
+      <div class="form-group">
+        <label>Velocidade (m/s)</label>
+        <input class="field" id="energyVelocity" type="number" value="4" min="0">
+      </div>
+    </div>
+    <button class="btn primary" id="calcEnergy" style="margin-top:12px">Calcular energia</button>
+    <div class="result" id="energyResult">Resultado: —</div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Simulador de movimento</h2>
+      <p>Modelo didático de movimento com aceleração constante.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Velocidade inicial (m/s)</label>
+        <input class="field" id="simVelocity" type="number" value="0">
+      </div>
+      <div class="form-group">
+        <label>Aceleração (m/s²)</label>
+        <input class="field" id="simAcceleration" type="number" value="2">
+      </div>
+      <div class="form-group">
+        <label>Tempo (s)</label>
+        <input class="field" id="simTime" type="number" value="5" min="0">
+      </div>
+    </div>
+    <button class="btn primary" id="runMotion" style="margin-top:12px">Simular movimento</button>
+    <div class="result" id="motionResult">Configure os valores e execute a simulação.</div>
+  </div>
+</section>
+
+<section class="page" id="page-chemistry">
+  <div class="eyebrow">CIÊNCIAS DA NATUREZA / QUÍMICA</div>
+  <h1 class="page-title">Química completa</h1>
+  <p class="sub">Investigue a composição da matéria e as transformações químicas.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Concentração molar</h3>
+      <p>Molaridade = quantidade de matéria / volume da solução.</p>
+      <div class="form-group">
+        <label>Quantidade (mol)</label>
+        <input class="field" id="molAmount" type="number" value="0.5">
+      </div>
+      <div class="form-group">
+        <label>Volume (L)</label>
+        <input class="field" id="molVolume" type="number" value="2">
+      </div>
+      <button class="btn primary" style="margin-top:10px" id="calcMolar">Calcular</button>
+      <div class="result" id="molarResult">Resultado: —</div>
+    </div>
+
+    <div class="card">
+      <h3>Massa molar</h3>
+      <p>Some as massas atômicas para uma fórmula simples.</p>
+      <div class="form-group">
+        <label>Massas (g/mol), separadas por vírgula</label>
+        <input class="field" id="molarMasses" value="1.008, 15.999, 15.999">
+      </div>
+      <button class="btn primary" style="margin-top:10px" id="calcMolarMass">Somar massas</button>
+      <div class="result" id="molarMassResult">Resultado: —</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Tabela periódica interativa</h2>
+      <p>Selecione qualquer elemento para consultar suas propriedades.</p>
+    </div>
+    <span class="pill">118 elementos</span>
+  </div>
+
+  <div class="toolbar">
+    <input class="field" id="elementSearch" placeholder="Buscar por nome, símbolo ou número atômico..." style="max-width:420px">
+    <select id="elementFilter" style="max-width:210px">
+      <option value="all">Todas as famílias</option>
+      <option value="nonmetal">Ametais</option>
+      <option value="noble">Gases nobres</option>
+      <option value="alkali">Metais alcalinos</option>
+      <option value="alkaline">Alcalino-terrosos</option>
+      <option value="transition">Metais de transição</option>
+      <option value="metalloid">Semimetais</option>
+      <option value="halogen">Halogênios</option>
+      <option value="post">Outros metais</option>
+      <option value="lanthanide">Lantanídeos</option>
+      <option value="actinide">Actinídeos</option>
+    </select>
+  </div>
+
+  <div class="periodic" id="periodicTable"></div>
+  <div id="elementDetail" class="result">Selecione um elemento da tabela para ver seus dados.</div>
+  <p class="muted" style="font-size:10px;margin-top:10px">Nota: algumas propriedades de elementos superpesados são estimadas ou ainda não foram medidas experimentalmente. Dados apresentados para fins educacionais.</p>
+</section>
+
+<section class="page" id="page-astronomy">
+  <div class="eyebrow">CIÊNCIAS DA NATUREZA / ASTRONOMIA</div>
+  <h1 class="page-title">Explore o universo</h1>
+  <p class="sub">Viaje pelo Sistema Solar e conheça mundos além da Terra.</p>
+
+  <div class="hero" style="background:linear-gradient(115deg,#111d3a,#1c2144,#30214c)">
+    <div class="eyebrow">SISTEMA SOLAR</div>
+    <h1>Oito planetas. Um universo de possibilidades.</h1>
+    <p>Selecione um planeta para descobrir características, composição e curiosidades.</p>
+  </div>
+
+  <div class="planet-grid" id="planetGrid"></div>
+  <div class="result" id="planetDetail">Selecione um planeta para conhecer mais sobre ele.</div>
+
+  <div class="section-head">
+    <div>
+      <h2>Atlas astronômico</h2>
+      <p>Explore objetos e fenômenos de diferentes regiões do Universo.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input class="field" id="astroSearch" placeholder="Pesquisar estrelas, galáxias, buracos negros..." style="max-width:430px">
+    <select id="astroType" style="max-width:220px">
+      <option value="all">Todas as categorias</option>
+      <option value="Estrela">Estrelas</option>
+      <option value="Galáxia">Galáxias</option>
+      <option value="Buraco negro">Buracos negros</option>
+      <option value="Nebulosa">Nebulosas</option>
+      <option value="Exoplaneta">Exoplanetas</option>
+      <option value="Lua">Luas naturais</option>
+      <option value="Corpo menor">Cometas e asteroides</option>
+      <option value="Aglomerado">Aglomerados</option>
+    </select>
+  </div>
+  <p class="muted" id="astroCount"></p>
+  <div class="catalog-grid" id="astroCatalog"></div>
+</section>
+
+<section class="page" id="page-biology">
+  <div class="eyebrow">CIÊNCIAS DA NATUREZA / BIOLOGIA</div>
+  <h1 class="page-title">Enciclopédia da vida</h1>
+  <p class="sub">Conheça os processos, estruturas e relações que tornam a vida possível.</p>
+
+  <div class="toolbar">
+    <input class="field" id="bioSearch" placeholder="Pesquisar genética, células, evolução, ecologia..." style="max-width:430px">
+    <select id="bioType" style="max-width:220px">
+      <option value="all">Todos os assuntos</option>
+      <option value="Citologia">Citologia</option>
+      <option value="Genética">Genética</option>
+      <option value="Evolução">Evolução</option>
+      <option value="Fisiologia">Fisiologia</option>
+      <option value="Botânica">Botânica</option>
+      <option value="Zoologia">Zoologia</option>
+      <option value="Microbiologia">Microbiologia</option>
+      <option value="Ecologia">Ecologia</option>
+      <option value="Biologia molecular">Biologia molecular</option>
+    </select>
+  </div>
+  <p class="muted" id="bioCount"></p>
+  <div class="catalog-grid" id="bioCatalog"></div>
+</section>
+
+<section class="page" id="page-earth">
+  <div class="eyebrow">CIÊNCIAS DA NATUREZA / GEOCIÊNCIAS</div>
+  <h1 class="page-title">O planeta Terra</h1>
+  <p class="sub">Explore a estrutura, a história e os sistemas que transformam nosso planeta.</p>
+
+  <div class="toolbar">
+    <input class="field" id="earthSearch" placeholder="Pesquisar geologia, clima, oceanos, atmosfera..." style="max-width:430px">
+    <select id="earthType" style="max-width:220px">
+      <option value="all">Todos os assuntos</option>
+      <option value="Geologia">Geologia</option>
+      <option value="Climatologia">Climatologia</option>
+      <option value="Oceanografia">Oceanografia</option>
+      <option value="Hidrologia">Hidrologia</option>
+      <option value="Atmosfera">Atmosfera</option>
+      <option value="Geografia física">Geografia física</option>
+      <option value="Meio ambiente">Meio ambiente</option>
+      <option value="Terra e espaço">Terra e espaço</option>
+    </select>
+  </div>
+  <p class="muted" id="earthCount"></p>
+  <div class="catalog-grid" id="earthCatalog"></div>
+</section>
+
+<section class="page" id="page-math">
+  <div class="eyebrow">FERRAMENTAS / MATEMÁTICA</div>
+  <h1 class="page-title">Matemática científica</h1>
+  <p class="sub">Faça cálculos úteis para problemas científicos.</p>
+
+  <div class="card">
+    <h3>Calculadora de densidade</h3>
+    <p>Densidade = massa / volume.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Massa (g)</label>
+        <input class="field" id="densityMass" type="number" value="100">
+      </div>
+      <div class="form-group">
+        <label>Volume (cm³)</label>
+        <input class="field" id="densityVolume" type="number" value="20">
+      </div>
+    </div>
+    <button class="btn primary" id="calcDensity" style="margin-top:12px">Calcular densidade</button>
+    <div class="result" id="densityResult">Resultado: —</div>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>Conversor de temperatura</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Temperatura em Celsius</label>
+        <input class="field" id="celsius" type="number" value="25">
+      </div>
+    </div>
+    <button class="btn primary" id="convertTemp" style="margin-top:12px">Converter</button>
+    <div class="result" id="tempResult">Resultado: —</div>
+  </div>
+</section>
+
+<section class="page" id="page-lab">
+  <div class="eyebrow">EXPERIMENTAÇÃO / LABORATÓRIO</div>
+  <h1 class="page-title">Laboratório virtual</h1>
+  <p class="sub">Ferramentas de cálculo e modelos didáticos para explorar conceitos científicos.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Calculadora de pH</h3>
+      <p>Para uma solução idealizada, pH = -log₁₀[H⁺].</p>
+      <div class="form-group">
+        <label>Concentração de H⁺ (mol/L)</label>
+        <input class="field" id="phValue" type="number" value="0.00001" step="any">
+      </div>
+      <button class="btn primary" id="calcPH" style="margin-top:10px">Calcular pH</button>
+      <div class="result" id="phResult">Resultado: —</div>
+    </div>
+
+    <div class="card">
+      <h3>Calculadora de velocidade média</h3>
+      <p>Velocidade média = distância / tempo.</p>
+      <div class="form-group">
+        <label>Distância (m)</label>
+        <input class="field" id="distance" type="number" value="100">
+      </div>
+      <div class="form-group">
+        <label>Tempo (s)</label>
+        <input class="field" id="time" type="number" value="10">
+      </div>
+      <button class="btn primary" id="calcSpeed" style="margin-top:10px">Calcular velocidade</button>
+      <div class="result" id="speedResult">Resultado: —</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>Observação científica</h3>
+    <p>Use este espaço para registrar o que você observou em seus estudos. Não realize experimentos químicos ou físicos perigosos. As ferramentas deste laboratório são modelos matemáticos educacionais.</p>
+  </div>
+</section>
+
+<section class="page" id="page-journal">
+  <div class="eyebrow">PESQUISA / REGISTROS</div>
+  <h1 class="page-title">Diário científico</h1>
+  <p class="sub">Registre perguntas, hipóteses, observações e conclusões dos seus estudos.</p>
+
+  <div class="card">
+    <form id="noteForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Título do registro</label>
+          <input class="field" id="noteTitle" required placeholder="Ex.: Observação sobre a Lua">
+        </div>
+        <div class="form-group">
+          <label>Área científica</label>
+          <select id="noteArea">
+            <option>Astronomia</option>
+            <option>Biologia</option>
+            <option>Física</option>
+            <option>Química</option>
+            <option>Ciências da Terra</option>
+            <option>Matemática</option>
+            <option>Outra</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Observações e descobertas</label>
+          <textarea id="noteBody" required placeholder="Escreva suas observações, perguntas e conclusões..."></textarea>
+        </div>
+      </div>
+      <button class="btn primary" style="margin-top:12px">Salvar registro</button>
+    </form>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Meus registros</h2>
+      <p>Suas anotações ficam salvas neste navegador.</p>
+    </div>
+  </div>
+  <div id="notesList"></div>
+</section>
+
+<section class="page" id="page-library">
+  <div class="eyebrow">CONHECIMENTO / BIBLIOTECA</div>
+  <h1 class="page-title">Biblioteca científica</h1>
+  <p class="sub">Materiais introdutórios e aprofundamentos para ampliar seu conhecimento.</p>
+
+  <div class="toolbar">
+    <input class="field" id="librarySearch" placeholder="Pesquisar na biblioteca..." style="max-width:450px">
+  </div>
+  <div id="libraryList" class="catalog-grid"></div>
+</section>
+
+<section class="page" id="page-academy">
+  <div class="eyebrow">APRENDIZADO / ACADEMIA</div>
+  <h1 class="page-title">Desafio científico</h1>
+  <p class="sub">Responda às questões e acompanhe seu progresso.</p>
+
+  <div class="card">
+    <div class="section-head">
+      <div>
+        <h2 id="quizQuestion">Pergunta</h2>
+        <p>Selecione uma alternativa.</p>
+      </div>
+      <span class="pill" id="quizProgressText">0 pontos</span>
+    </div>
+    <div id="quizOptions" class="quick-list"></div>
+    <div class="result" id="quizFeedback" style="display:none"></div>
+    <button class="btn primary" id="nextQuiz" style="margin-top:13px" disabled>Próxima pergunta</button>
+    <div class="progress"><span id="quizProgress" style="width:0%"></span></div>
+  </div>
+</section>
+
+<section class="page" id="page-community">
+  <div class="eyebrow">COMPARTILHAMENTO / COMUNIDADE</div>
+  <h1 class="page-title">Ideias científicas</h1>
+  <p class="sub">Organize ideias e projetos de pesquisa neste dispositivo.</p>
+
+  <div class="card">
+    <form id="postForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Título da ideia</label>
+          <input class="field" id="postTitle" required>
+        </div>
+        <div class="form-group">
+          <label>Área</label>
+          <select id="postArea">
+            <option>Astronomia</option>
+            <option>Biologia</option>
+            <option>Física</option>
+            <option>Química</option>
+            <option>Ciências da Terra</option>
+            <option>Outra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Autor</label>
+          <input class="field" id="postAuthor" placeholder="Seu nome ou apelido">
+        </div>
+        <div class="form-group full">
+          <label>Descrição</label>
+          <textarea id="postBody" required></textarea>
+        </div>
+      </div>
+      <button class="btn primary" style="margin-top:12px">Publicar ideia</button>
+    </form>
+  </div>
+  <div class="section-head">
+    <div>
+      <h2>Publicações locais</h2>
+      <p>As ideias ficam armazenadas apenas neste navegador.</p>
+    </div>
+  </div>
+  <div id="postsList"></div>
+</section>
+
+<section class="page" id="page-favorites">
+  <div class="eyebrow">PESSOAL / COLEÇÃO</div>
+  <h1 class="page-title">Meus favoritos</h1>
+  <p class="sub">Conteúdos que você deseja consultar novamente.</p>
+  <div id="favoritesList"></div>
+</section>
+
+<section class="page" id="page-profile">
+  <div class="eyebrow">PESSOAL / PERFIL</div>
+  <h1 class="page-title">Meu perfil científico</h1>
+  <div class="card">
+    <div class="avatar" id="profileAvatar" style="width:65px;height:65px;font-size:25px">S</div>
+    <h2 id="profileNameDisplay">Explorador(a)</h2>
+    <p id="profileBioDisplay">Curioso(a) pelo universo da ciência.</p>
+    <form id="profileForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome ou apelido</label>
+          <input class="field" id="profileName">
+        </div>
+        <div class="form-group">
+          <label>Área de interesse</label>
+          <select id="profileInterest">
+            <option>Ciências em geral</option>
+            <option>Astronomia</option>
+            <option>Biologia</option>
+            <option>Física</option>
+            <option>Química</option>
+            <option>Ciências da Terra</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Biografia</label>
+          <textarea id="profileBio"></textarea>
+        </div>
+      </div>
+      <button class="btn primary" style="margin-top:12px">Salvar perfil</button>
+    </form>
+    <button class="btn danger" id="clearData" style="margin-top:18px">Apagar dados locais</button>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Detalhes</h2>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const store = {
+  get(key, fallback = []) {
+    try {
+      const value = localStorage.getItem('sv_' + key);
+      return value ? JSON.parse(value) : fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    localStorage.setItem('sv_' + key, JSON.stringify(value));
+  }
+};
+
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function toast(message) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function modal(title, content) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = content;
+  $('#modalBackdrop').classList.add('show');
+}
+
+function closeModal() {
+  $('#modalBackdrop').classList.remove('show');
+}
+
+$('#modalClose').onclick = closeModal;
+$('#modalBackdrop').onclick = e => {
+  if (e.target.id === 'modalBackdrop') closeModal();
+};
+
+function showPage(name) {
+  $$('.page').forEach(page => page.classList.remove('active'));
+  $$('.nav-btn').forEach(btn => btn.classList.toggle('active',btn.dataset.page === name));
+  $('#page-' + name).classList.add('active');
+  $('#sidebar').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$$('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => showPage(btn.dataset.page));
+});
+
+$$('[data-go]').forEach(el => {
+  el.addEventListener('click', () => showPage(el.dataset.go));
+});
+
+$('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
+
+function updateStats() {
+  $('#discoveryCount').textContent = store.get('notes').length;
+  $('#favoriteCount').textContent = store.get('favorites').length;
+}
+
+function showElement(el) {
+  $('#elementDetail').innerHTML = `
+    <h3>${safe(el.name)} (${safe(el.s)})</h3>
+    <p>Número atômico: ${el.z}</p>
+    <p>Massa atômica: ${safe(el.mass)}</p>
+    <p>Família: ${safe(el.category)}</p>
+    <p>Descrição: ${safe(el.description)}</p>
+    <button class="btn primary" id="favoriteElement">☆ Adicionar aos favoritos</button>
+  `;
+  $('#favoriteElement').onclick = () => {
+    addFavorite('element',el.z,el.name);
+    updateStats();
+    toast('Elemento salvo nos favoritos!');
+  };
+}
+
+const elements = [
+['Hidrogênio','H',1,'1.008','nonmetal','Não metal','Elemento mais abundante do Universo.'],
+['Hélio','He',2,'4.0026','noble','Gás nobre','Gás nobre leve, usado em aplicações criogênicas.'],
+['Lítio','Li',3,'6.94','alkali','Metal alcalino','Metal leve utilizado em baterias recarregáveis.'],
+['Berílio','Be',4,'9.0122','alkaline','Alcalino-terroso','Metal leve e rígido.'],
+['Boro','B',5,'10.81','metalloid','Semimetal','Elemento importante em vidros especiais e materiais.'],
+['Carbono','C',6,'12.011','nonmetal','Não metal','Base química das moléculas orgânicas conhecidas.'],
+['Nitrogênio','N',7,'14.007','nonmetal','Não metal','Compõe grande parte da atmosfera terrestre.'],
+['Oxigênio','O',8,'15.999','nonmetal','Não metal','Essencial à respiração aeróbia e abundante na crosta.'],
+['Flúor','F',9,'18.998','halogen','Halogênio','Elemento muito reativo.'],
+['Neônio','Ne',10,'20.180','noble','Gás nobre','Gás nobre usado em letreiros luminosos.'],
+['Sódio','Na',11,'22.990','alkali','Metal alcalino','Metal reativo presente em sais importantes.'],
+['Magnésio','Mg',12,'24.305','alkaline','Alcalino-terroso','Importante em ligas leves e na clorofila.'],
+['Alumínio','Al',13,'26.982','post','Outro metal','Metal leve, resistente à corrosão.'],
+['Silício','Si',14,'28.085','metalloid','Semimetal','Fundamental para semicondutores.'],
+['Fósforo','P',15,'30.974','nonmetal','Não metal','Presente no DNA, RNA e ATP.'],
+['Enxofre','S',16,'32.06','nonmetal','Não metal','Participa de proteínas e minerais.'],
+['Cloro','Cl',17,'35.45','halogen','Halogênio','Usado no tratamento de água em concentrações controladas.'],
+['Argônio','Ar',18,'39.948','noble','Gás nobre','Gás nobre presente na atmosfera.'],
+['Potássio','K',19,'39.098','alkali','Metal alcalino','Íon importante no funcionamento celular.'],
+['Cálcio','Ca',20,'40.078','alkaline','Alcalino-terroso','Importante em ossos, dentes e sinalização celular.'],
+['Escândio','Sc',21,'44.956','transition','Transição','Metal de transição.'],
+['Titânio','Ti',22,'47.867','transition','Transição','Metal resistente e leve.'],
+['Vanádio','V',23,'50.942','transition','Transição','Usado em ligas metálicas.'],
+['Cromo','Cr',24,'51.996','transition','Transição','Metal resistente à corrosão.'],
+['Manganês','Mn',25,'54.938','transition','Transição','Importante em processos biológicos e industriais.'],
+['Ferro','Fe',26,'55.845','transition','Transição','Metal central na produção de aço e na hemoglobina.'],
+['Cobalto','Co',27,'58.933','transition','Transição','Presente na vitamina B12.'],
+['Níquel','Ni',28,'58.693','transition','Transição','Usado em ligas e baterias.'],
+['Cobre','Cu',29,'63.546','transition','Transição','Excelente condutor elétrico.'],
+['Zinco','Zn',30,'65.38','transition','Transição','Micronutriente essencial.'],
+['Gálio','Ga',31,'69.723','post','Outro metal','Usado em semicondutores.'],
+['Germânio','Ge',32,'72.630','metalloid','Semimetal','Semicondutor.'],
+['Arsênio','As',33,'74.922','metalloid','Semimetal','Elemento tóxico em várias formas químicas.'],
+['Selênio','Se',34,'78.971','nonmetal','Não metal','Micronutriente em pequenas quantidades.'],
+['Bromo','Br',35,'79.904','halogen','Halogênio','Halogênio líquido em condições ambientes.'],
+['Criptônio','Kr',36,'83.798','noble','Gás nobre','Gás nobre usado em iluminação especial.'],
+['Rubídio','Rb',37,'85.468','alkali','Metal alcalino','Metal alcalino muito reativo.'],
+['Estrôncio','Sr',38,'87.62','alkaline','Alcalino-terroso','Usado em materiais pirotécnicos especializados.'],
+['Ítrio','Y',39,'88.906','transition','Transição','Usado em materiais ópticos e cerâmicos.'],
+['Zircônio','Zr',40,'91.224','transition','Transição','Metal resistente à corrosão.'],
+['Nióbio','Nb',41,'92.906','transition','Transição','Utilizado em ligas especiais.'],
+['Molibdênio','Mo',42,'95.95','transition','Transição','Usado em ligas resistentes.'],
+['Tecnécio','Tc',43,'98','transition','Transição','Elemento radioativo usado em medicina nuclear.'],
+['Rutênio','Ru',44,'101.07','transition','Transição','Metal do grupo da platina.'],
+['Ródio','Rh',45,'102.91','transition','Transição','Metal raro usado em catalisadores.'],
+['Paládio','Pd',46,'106.42','transition','Transição','Metal usado em catalisadores.'],
+['Prata','Ag',47,'107.87','transition','Transição','Excelente condutor elétrico.'],
+['Cádmio','Cd',48,'112.41','transition','Transição','Metal tóxico utilizado em algumas aplicações industriais.'],
+['Índio','In',49,'114.82','post','Outro metal','Usado em telas e revestimentos condutores.'],
+['Estanho','Sn',50,'118.71','post','Outro metal','Usado em soldas e revestimentos.'],
+['Antimônio','Sb',51,'121.76','metalloid','Semimetal','Semimetal usado em ligas.'],
+['Telúrio','Te',52,'127.60','metalloid','Semimetal','Usado em materiais termoelétricos.'],
+['Iodo','I',53,'126.90','halogen','Halogênio','Essencial à produção de hormônios tireoidianos.'],
+['Xenônio','Xe',54,'131.29','noble','Gás nobre','Gás nobre utilizado em lâmpadas especiais.'],
+['Césio','Cs',55,'132.91','alkali','Metal alcalino','Utilizado em relógios atômicos.'],
+['Bário','Ba',56,'137.33','alkaline','Alcalino-terroso','Usado em materiais e exames de imagem específicos.'],
+['Lantânio','La',57,'138.91','lanthanide','Lantanídeo','Terra rara usada em materiais ópticos.'],
+['Cério','Ce',58,'140.12','lanthanide','Lantanídeo','Usado em catalisadores e polimento.'],
+['Praseodímio','Pr',59,'140.91','lanthanide','Lantanídeo','Terra rara usada em ligas e ímãs.'],
+['Neodímio','Nd',60,'144.24','lanthanide','Lantanídeo','Importante em ímãs permanentes potentes.'],
+['Promécio','Pm',61,'145','lanthanide','Lantanídeo','Elemento radioativo raro.'],
+['Samário','Sm',62,'150.36','lanthanide','Lantanídeo','Usado em ímãs especiais.'],
+['Európio','Eu',63,'151.96','lanthanide','Lantanídeo','Usado em fósforos de telas.'],
+['Gadolínio','Gd',64,'157.25','lanthanide','Lantanídeo','Possui aplicações em materiais magnéticos.'],
+['Térbio','Tb',65,'158.93','lanthanide','Lantanídeo','Usado em materiais luminescentes.'],
+['Disprósio','Dy',66,'162.50','lanthanide','Lantanídeo','Usado em ímãs de alto desempenho.'],
+['Hólmio','Ho',67,'164.93','lanthanide','Lantanídeo','Terra rara com propriedades magnéticas.'],
+['Érbio','Er',68,'167.26','lanthanide','Lantanídeo','Usado em fibras ópticas.'],
+['Túlio','Tm',69,'168.93','lanthanide','Lantanídeo','Terra rara pouco abundante.'],
+['Itérbio','Yb',70,'173.05','lanthanide','Lantanídeo','Usado em lasers e ligas.'],
+['Lutécio','Lu',71,'174.97','lanthanide','Lantanídeo','Terra rara usada em detectores e catalisadores.'],
+['Háfnio','Hf',72,'178.49','transition','Transição','Metal resistente a altas temperaturas.'],
+['Tântalo','Ta',73,'180.95','transition','Transição','Usado em componentes eletrônicos.'],
+['Tungstênio','W',74,'183.84','transition','Transição','Possui ponto de fusão muito elevado.'],
+['Rênio','Re',75,'186.21','transition','Transição','Metal raro usado em superligas.'],
+['Ósmio','Os',76,'190.23','transition','Transição','Metal muito denso.'],
+['Irídio','Ir',77,'192.22','transition','Transição','Metal resistente à corrosão.'],
+['Platina','Pt',78,'195.08','transition','Transição','Metal nobre usado em catalisadores.'],
+['Ouro','Au',79,'196.97','transition','Transição','Metal nobre usado em eletrônica e joalheria.'],
+['Mercúrio','Hg',80,'200.59','transition','Transição','Metal líquido em condições ambientes e tóxico.'],
+['Tálio','Tl',81,'204.38','post','Outro metal','Metal tóxico.'],
+['Chumbo','Pb',82,'207.2','post','Outro metal','Metal denso e tóxico.'],
+['Bismuto','Bi',83,'208.98','post','Outro metal','Metal pesado com aplicações específicas.'],
+['Polônio','Po',84,'209','post','Outro metal','Elemento radioativo.'],
+['Astato','At',85,'210','halogen','Halogênio','Halogênio extremamente raro e radioativo.'],
+['Radônio','Rn',86,'222','noble','Gás nobre','Gás radioativo natural.'],
+['Frâncio','Fr',87,'223','alkali','Metal alcalino','Elemento extremamente raro e radioativo.'],
+['Rádio','Ra',88,'226','alkaline','Alcalino-terroso','Elemento radioativo.'],
+['Actínio','Ac',89,'227','actinide','Actinídeo','Elemento radioativo.'],
+['Tório','Th',90,'232.04','actinide','Actinídeo','Elemento radioativo estudado como recurso energético.'],
+['Protactínio','Pa',91,'231.04','actinide','Actinídeo','Elemento radioativo raro.'],
+['Urânio','U',92,'238.03','actinide','Actinídeo','Elemento radioativo natural.'],
+['Netúnio','Np',93,'237','actinide','Actinídeo','Elemento sintético radioativo.'],
+['Plutônio','Pu',94,'244','actinide','Actinídeo','Elemento radioativo sintético.'],
+['Amerício','Am',95,'243','actinide','Actinídeo','Usado em detectores de fumaça específicos.'],
+['Cúrio','Cm',96,'247','actinide','Actinídeo','Elemento sintético radioativo.'],
+['Berquélio','Bk',97,'247','actinide','Actinídeo','Elemento sintético.'],
+['Califórnio','Cf',98,'251','actinide','Actinídeo','Elemento sintético radioativo.'],
+['Einstênio','Es',99,'252','actinide','Actinídeo','Elemento sintético.'],
+['Férmio','Fm',100,'257','actinide','Actinídeo','Elemento sintético.'],
+['Mendelévio','Md',101,'258','actinide','Actinídeo','Elemento sintético.'],
+['Nobélio','No',102,'259','actinide','Actinídeo','Elemento sintético.'],
+['Laurêncio','Lr',103,'266','actinide','Actinídeo','Elemento sintético.'],
+['Rutherfórdio','Rf',104,'267','transition','Transição','Elemento superpesado sintético.'],
+['Dúbnio','Db',105,'268','transition','Transição','Elemento superpesado sintético.'],
+['Seabórgio','Sg',106,'269','transition','Transição','Elemento superpesado sintético.'],
+['Bóhrio','Bh',107,'270','transition','Transição','Elemento superpesado sintético.'],
+['Hássio','Hs',108,'277','transition','Transição','Elemento superpesado sintético.'],
+['Meitnério','Mt',109,'278','transition','Transição','Elemento superpesado sintético.'],
+['Darmstádtio','Ds',110,'281','transition','Transição','Elemento superpesado sintético.'],
+['Roentgênio','Rg',111,'282','transition','Transição','Elemento superpesado sintético.'],
+['Copernício','Cn',112,'285','transition','Transição','Elemento superpesado sintético.'],
+['Nihônio','Nh',113,'286','post','Outro metal','Elemento superpesado sintético.'],
+['Fleróvio','Fl',114,'289','post','Outro metal','Elemento superpesado sintético.'],
+['Moscóvio','Mc',115,'290','post','Outro metal','Elemento superpesado sintético.'],
+['Livermório','Lv',116,'293','post','Outro metal','Elemento superpesado sintético.'],
+['Tenessino','Ts',117,'294','halogen','Halogênio','Elemento superpesado sintético.'],
+['Oganessônio','Og',118,'294','noble','Gás nobre','Elemento superpesado sintético.']
+].map(x => ({
+  name:x[0],s:x[1],z:x[2],mass:x[3],cat:x[4],category:x[5],description:x[6]
+}));
+
+function renderPeriodic() {
+  const q = $('#elementSearch').value.toLowerCase();
+  const filter = $('#elementFilter').value;
+  const found = elements.filter(e =>
+    (filter === 'all' || e.cat === filter) &&
+    (e.name.toLowerCase().includes(q) || e.s.toLowerCase().includes(q) || String(e.z) === q)
+  );
+
+  $('#periodicTable').innerHTML = found.map(e => `
+    <button class="element cat-${e.cat}" data-element="${e.z}">
+      <span class="num">${e.z}</span>
+      <b>${e.s}</b>
+      <small>${e.name}</small>
+    </button>
+  `).join('');
+
+  $('#periodicTable').querySelectorAll('[data-element]').forEach(btn => {
+    btn.onclick = () => showElement(elements.find(e => e.z === +btn.dataset.element));
+  });
+}
+
+$('#elementSearch').addEventListener('input',renderPeriodic);
+$('#elementFilter').addEventListener('change',renderPeriodic);
+renderPeriodic();
+
+const planets = [
+  ['Mercúrio','Planeta rochoso','57,9 milhões de km','88 dias','Muito próximo do Sol, possui uma superfície craterada e grandes variações de temperatura.','#9b9186'],
+  ['Vênus','Planeta rochoso','108,2 milhões de km','225 dias','Possui atmosfera muito densa, rica em dióxido de carbono, e intenso efeito estufa.','#d9a66c'],
+  ['Terra','Planeta rochoso','149,6 milhões de km','365,25 dias','Conhecida por sua água líquida superficial e diversidade de vida.','#3c91d1'],
+  ['Marte','Planeta rochoso','227,9 milhões de km','687 dias','Possui vulcões gigantes, cânions e evidências de água líquida no passado.','#bd694e'],
+  ['Júpiter','Gigante gasoso','778,6 milhões de km','11,86 anos','Maior planeta do Sistema Solar, com atmosfera dinâmica e muitas luas.','#c99a71'],
+  ['Saturno','Gigante gasoso','1,43 bilhão de km','29,4 anos','Conhecido por seu sistema de anéis composto principalmente por partículas de gelo.','#d9c18e'],
+  ['Urano','Gigante de gelo','2,87 bilhões de km','84 anos','Gira com eixo de rotação extremamente inclinado em relação ao plano orbital.','#7cc9d0'],
+  ['Netuno','Gigante de gelo','4,5 bilhões de km','165 anos','Mundo distante, frio e com ventos atmosféricos muito rápidos.','#416bd1']
+];
+
+function renderPlanets() {
+  $('#planetGrid').innerHTML = planets.map((p,i) => `
+    <article class="card planet" data-planet="${i}">
+      <div class="orb" style="background:${p[6]}"></div>
+      <h3>${p[0]}</h3>
+      <small>${p[1]}</small>
+    </article>
+  `).join('');
+
+  $$('[data-planet]').forEach(btn => {
+    btn.onclick = () => {
+      const p = planets[+btn.dataset.planet];
+      $('#planetDetail').innerHTML = `
+        <h3>${p[0]}</h3>
+        <p><b>Categoria:</b> ${p[1]}</p>
+        <p><b>Distância média do Sol:</b> ${p[2]}</p>
+        <p><b>Período orbital:</b> ${p[3]}</p>
+        <p>${p[4]}</p>
+        <button class="btn primary" id="savePlanet">☆ Adicionar aos favoritos</button>
+      `;
+      $('#savePlanet').onclick = () => {
+        addFavorite('planeta',p[0],p[0]);
+        updateStats();
+        toast('Planeta salvo nos favoritos!');
+      };
+    };
+  });
+}
+
+renderPlanets();
+
+const astroItems = [
+['Estrela','Sol','O Sol é uma estrela anã amarela do tipo espectral G2V, localizada no centro do Sistema Solar. Sua energia é produzida principalmente pela fusão nuclear de hidrogênio em hélio no núcleo. A gravidade solar mantém os planetas e demais corpos ligados ao sistema.','Classe G2V; idade aproximada de 4,6 bilhões de anos; fonte de luz e energia para a Terra.'],
+['Estrela','Sirius','Sirius é a estrela mais brilhante do céu noturno terrestre. É um sistema binário formado por Sirius A, uma estrela da sequência principal, e Sirius B, uma anã branca.','Sistema binário; constelação do Cão Maior; distância aproximada de 8,6 anos-luz.'],
+['Estrela','Proxima Centauri','Proxima Centauri é a estrela conhecida mais próxima do Sol. É uma anã vermelha e faz parte do sistema Alpha Centauri. Ao seu redor foram identificados planetas candidatos ou confirmados em diferentes estudos.','Anã vermelha; cerca de 4,2 anos-luz; atividade de erupções estelares.'],
+['Estrela','Betelgeuse','Betelgeuse é uma supergigante vermelha na constelação de Órion. Seu raio é enorme em comparação com o Sol e seu brilho varia ao longo do tempo.','Supergigante vermelha; estrela variável; fase avançada de evolução estelar.'],
+['Estrela','Vega','Vega é uma estrela brilhante da constelação de Lira e integra o chamado Triângulo de Verão. É relativamente próxima em escala galáctica e tem sido importante em estudos fotométricos.','Tipo espectral A; cerca de 25 anos-luz; estrela de referência histórica em fotometria.'],
+['Estrela','Rigel','Rigel é uma estrela supergigante azul muito luminosa localizada em Órion. Apesar de parecer uma única estrela a olho nu, integra um sistema estelar múltiplo.','Supergigante azul; alta luminosidade; constelação de Órion.'],
+['Estrela','Canopus','Canopus é uma estrela muito luminosa da constelação de Carina e uma das mais brilhantes vistas da Terra.','Supergigante ou gigante brilhante; constelação de Carina.'],
+['Estrela','Polaris','Polaris, a Estrela Polar, está próxima da direção do polo norte celeste. Sua posição aparente é útil para orientação no hemisfério norte.','Sistema estelar múltiplo; estrela variável cefeida; constelação da Ursa Menor.'],
+['Estrela','Aldebaran','Aldebaran é uma gigante alaranjada que parece integrar o aglomerado das Híades, embora esteja muito mais próxima da Terra.','Gigante laranja; constelação de Touro.'],
+['Estrela','Antares','Antares é uma supergigante vermelha na constelação de Escorpião. Seu nome está associado à coloração avermelhada que lembra Marte.','Supergigante vermelha; estrela variável; constelação de Escorpião.'],
+['Galáxia','Via Láctea','A Via Láctea é a galáxia que abriga o Sistema Solar. É uma galáxia espiral barrada com centenas de bilhões de estrelas, gás, poeira e matéria escura.','Galáxia espiral barrada; diâmetro de cerca de 100 mil anos-luz; abriga o Sistema Solar.'],
+['Galáxia','Andrômeda (M31)','Andrômeda é uma grande galáxia espiral do Grupo Local e uma das galáxias mais estudadas. Sua interação gravitacional com a Via Láctea é objeto de pesquisas sobre a evolução futura do Grupo Local.','Galáxia espiral; cerca de 2,5 milhões de anos-luz; Grupo Local.'],
+['Galáxia','Galáxia do Triângulo (M33)','M33 é uma galáxia espiral do Grupo Local, menor que Andrômeda e a Via Láctea. Contém regiões de formação estelar e nebulosas brilhantes.','Galáxia espiral; constelação do Triângulo; Grupo Local.'],
+['Galáxia','Grande Nuvem de Magalhães','A Grande Nuvem de Magalhães é uma galáxia anã irregular satélite da Via Láctea. Contém a região de formação estelar conhecida como Nebulosa da Tarântula.','Galáxia anã irregular; satélite da Via Láctea; hemisfério sul.'],
+['Galáxia','Pequena Nuvem de Magalhães','A Pequena Nuvem de Magalhães é uma galáxia anã irregular próxima da Via Láctea, observável no céu do hemisfério sul.','Galáxia anã irregular; Grupo Local.'],
+['Galáxia','Galáxia do Sombrero (M104)','M104 apresenta um bojo central brilhante e uma faixa escura de poeira, que lhe dá aparência semelhante a um chapéu.','Galáxia lenticular ou espiral; constelação de Virgem.'],
+['Galáxia','Galáxia do Redemoinho (M51)','M51 é uma galáxia espiral conhecida por seus braços bem definidos e por sua interação gravitacional com uma galáxia companheira.','Galáxia espiral; constelação dos Cães de Caça.'],
+['Galáxia','Centaurus A','Centaurus A é uma galáxia peculiar com uma faixa de poeira e emissão intensa em rádio, associada à atividade de seu núcleo.','Galáxia ativa; forte emissão em rádio; constelação de Centauro.'],
+['Galáxia','NGC 1300','NGC 1300 é uma galáxia espiral barrada estudada para compreender a dinâmica do gás e a formação de estruturas galácticas.','Galáxia espiral barrada; constelação de Erídano.'],
+['Buraco negro','Sagittarius A*','Sagittarius A* é o buraco negro supermassivo localizado no centro da Via Láctea. Sua presença foi inferida pelo movimento de estrelas próximas e estudada por observações em rádio e outras faixas do espectro.','Buraco negro supermassivo; centro galáctico; cerca de quatro milhões de massas solares.'],
+['Buraco negro','M87*','M87* é o buraco negro supermassivo no centro da galáxia Messier 87. Foi o primeiro buraco negro a ter sua região de sombra retratada pelo Event Horizon Telescope.','Buraco negro supermassivo; galáxia M87; massa de bilhões de sóis.'],
+['Buraco negro','Cygnus X-1','Cygnus X-1 é um sistema binário de raios X que contém um buraco negro de massa estelar e uma estrela companheira.','Buraco negro de massa estelar; fonte de raios X; constelação de Cisne.'],
+['Buraco negro','TON 618','TON 618 é um quasar extremamente luminoso associado a um buraco negro supermassivo de massa estimada muito elevada.','Quasar distante; buraco negro supermassivo; estimativas dependem de modelos observacionais.'],
+['Nebulosa','Nebulosa de Órion (M42)','A Nebulosa de Órion é uma região de formação estelar relativamente próxima, onde nuvens de gás e poeira dão origem a novas estrelas.','Região H II; formação estelar; constelação de Órion.'],
+['Nebulosa','Nebulosa da Águia (M16)','A Nebulosa da Águia contém colunas de gás e poeira em uma região ativa de formação estelar, popularizada por imagens de observatórios espaciais.','Nebulosa de emissão; aglomerado associado NGC 6611.'],
+['Nebulosa','Nebulosa do Caranguejo (M1)','A Nebulosa do Caranguejo é o remanescente de uma supernova observada por astrônomos no ano de 1054. No centro existe um pulsar.','Remanescente de supernova; pulsar central; constelação de Touro.'],
+['Nebulosa','Nebulosa da Tarântula','A Nebulosa da Tarântula é uma região de formação estelar muito ativa na Grande Nuvem de Magalhães.','Região H II; intensa formação de estrelas; NGC 2070.'],
+['Exoplaneta','Proxima Centauri b','Proxima Centauri b é um exoplaneta detectado em torno da estrela Proxima Centauri. Sua massa mínima e órbita são estudadas para compreender as condições possíveis em planetas próximos.','Exoplaneta; estrela hospedeira Proxima Centauri; período orbital de cerca de 11 dias.'],
+['Exoplaneta','TRAPPIST-1e','TRAPPIST-1e integra um sistema compacto com vários planetas rochosos. É estudado por sua posição em relação à zona habitável da estrela.','Exoplaneta rochoso; sistema TRAPPIST-1; estrela anã ultrafria.'],
+['Exoplaneta','51 Pegasi b','51 Pegasi b foi um dos primeiros exoplanetas descobertos orbitando uma estrela semelhante ao Sol. É um gigante gasoso com órbita muito próxima da estrela.','Júpiter quente; descoberta em 1995; constelação de Pégaso.'],
+['Exoplaneta','Kepler-186f','Kepler-186f é um exoplaneta de tamanho próximo ao terrestre, localizado na zona habitável de sua estrela, uma anã vermelha.','Exoplaneta; sistema Kepler-186; descoberta pelo método de trânsito.'],
+['Lua','Europa','Europa é uma lua de Júpiter cuja superfície gelada apresenta evidências de um oceano subterrâneo. É considerada um dos locais de interesse na busca por ambientes potencialmente habitáveis.','Lua galileana; crosta de gelo; provável oceano subterrâneo.'],
+['Lua','Encélado','Encélado é uma lua de Saturno que lança jatos de vapor de água e partículas de gelo a partir de fraturas próximas ao polo sul. Dados da missão Cassini indicaram a presença de um oceano subterrâneo.','Lua de Saturno; plumas; oceano subterrâneo.'],
+['Lua','Titã','Titã é a maior lua de Saturno e possui uma atmosfera densa, rica em nitrogênio, além de lagos e mares de hidrocarbonetos líquidos na superfície.','Lua de Saturno; atmosfera densa; lagos de metano e etano.'],
+['Lua','Ganimedes','Ganimedes é a maior lua do Sistema Solar e a única conhecida com campo magnético próprio entre as luas.','Lua de Júpiter; maior satélite natural conhecido do Sistema Solar.'],
+['Lua','Io','Io é uma lua de Júpiter com intensa atividade vulcânica, causada principalmente pelo aquecimento de maré.','Lua galileana; vulcanismo ativo; superfície renovada.'],
+['Corpo menor','Cometa Halley','O cometa Halley é um cometa periódico que retorna à região interna do Sistema Solar aproximadamente a cada 76 anos.','Cometa periódico; núcleo de gelo e poeira; última passagem pelo periélio em 1986.'],
+['Corpo menor','Cometa 67P/Churyumov-Gerasimenko','O cometa 67P foi estudado de perto pela missão Rosetta, que acompanhou sua atividade e analisou seu núcleo irregular.','Cometa periódico; missão Rosetta; núcleo bilobado.'],
+['Corpo menor','Ceres','Ceres é o maior objeto do cinturão principal de asteroides e é classificado como planeta anão.','Planeta anão; cinturão de asteroides; missão Dawn.'],
+['Corpo menor','Vesta','Vesta é um dos maiores asteroides do cinturão principal e possui uma superfície marcada por grandes crateras.','Asteroide diferenciado; cinturão principal; missão Dawn.'],
+['Corpo menor','Bennu','Bennu é um asteroide próximo da Terra estudado pela missão OSIRIS-REx, que trouxe amostras para análise em laboratórios terrestres.','Asteroide próximo da Terra; missão OSIRIS-REx; objeto rico em carbono.'],
+['Aglomerado','Plêiades (M45)','As Plêiades são um aglomerado aberto de estrelas jovens, facilmente reconhecido no céu noturno.','Aglomerado aberto; constelação de Touro.'],
+['Aglomerado','Aglomerado de Hércules (M13)','M13 é um aglomerado globular muito conhecido, contendo centenas de milhares de estrelas antigas ligadas gravitacionalmente.','Aglomerado globular; constelação de Hércules.']
+];
+
+const bioItems = [
+['Citologia','A célula: unidade fundamental da vida','A célula é a menor unidade estrutural e funcional dos seres vivos. Organismos unicelulares realizam suas funções vitais em uma única célula; organismos multicelulares apresentam células especializadas que cooperam em tecidos, órgãos e sistemas. A teoria celular estabelece que os seres vivos são formados por células, que a célula é a unidade básica da vida e que novas células surgem de células preexistentes.','Membrana plasmática, citoplasma, material genético, metabolismo, homeostase'],
+['Citologia','Células procarióticas e eucarióticas','Células procarióticas, como as de bactérias e arqueias, não possuem núcleo delimitado por membrana. Seu DNA fica em uma região chamada nucleoide. Células eucarióticas possuem núcleo e organelas membranosas, como mitocôndrias e retículo endoplasmático. A organização celular influencia o tamanho, a complexidade e as funções do organismo.','Nucleoide, núcleo, ribossomos, organelas, compartimentalização'],
+['Citologia','Membrana plasmática','A membrana plasmática é formada principalmente por uma bicamada de fosfolipídios com proteínas associadas. Ela delimita a célula, participa do reconhecimento celular e regula a entrada e saída de substâncias. O transporte pode ocorrer por difusão simples, difusão facilitada, osmose e transporte ativo.','Bicamada lipídica, permeabilidade seletiva, proteínas, osmose, transporte ativo'],
+['Citologia','Núcleo celular','O núcleo abriga a maior parte do DNA das células eucarióticas. O envoltório nuclear possui poros que regulam o intercâmbio com o citoplasma. No núcleo, a informação genética é organizada em cromatina e pode se condensar em cromossomos durante a divisão celular.','DNA, cromatina, cromossomos, nucléolo, poros nucleares'],
+['Citologia','Mitocôndrias e respiração celular','As mitocôndrias participam da respiração celular aeróbia e da produção de ATP. Na presença de oxigênio, moléculas orgânicas são degradadas por etapas metabólicas, incluindo glicólise, ciclo do ácido cítrico e fosforilação oxidativa. O rendimento energético varia conforme o organismo e as condições celulares.','ATP, glicólise, ciclo de Krebs, cadeia transportadora de elétrons'],
+['Citologia','Cloroplastos e fotossíntese','Cloroplastos são organelas presentes em plantas e algas. Neles, a energia luminosa é convertida em energia química. As reações dependentes de luz ocorrem nas membranas dos tilacoides, enquanto o ciclo de Calvin utiliza dióxido de carbono para produzir moléculas orgânicas.','Clorofila, tilacoides, estroma, ATP, NADPH, fixação de carbono'],
+['Citologia','Ribossomos e síntese proteica','Ribossomos são estruturas responsáveis pela tradução do RNA mensageiro em cadeias de aminoácidos. Podem estar livres no citoplasma ou associados ao retículo endoplasmático rugoso. A sequência de códons do RNA orienta a ordem dos aminoácidos na proteína.','RNA mensageiro, RNA transportador, códons, aminoácidos, tradução'],
+['Citologia','Retículo endoplasmático e complexo golgiense','O retículo endoplasmático rugoso participa da síntese e do processamento inicial de proteínas destinadas à secreção ou às membranas. O retículo liso atua na síntese de lipídios e em processos de detoxificação. O complexo golgiense modifica, organiza e direciona moléculas em vesículas.','Síntese proteica, lipídios, vesículas, secreção celular'],
+['Genética','DNA: estrutura e função','O DNA é uma molécula formada por duas cadeias de nucleotídeos organizadas em dupla hélice. Cada nucleotídeo contém açúcar, fosfato e uma base nitrogenada. A sequência das bases armazena informação hereditária e pode ser copiada durante a replicação.','Adenina, timina, citosina, guanina, nucleotídeos, dupla hélice'],
+['Genética','RNA e expressão gênica','O RNA participa da expressão da informação genética. O RNA mensageiro leva a informação copiada do DNA; o RNA transportador carrega aminoácidos; e o RNA ribossômico compõe os ribossomos. Em eucariotos, a transcrição ocorre no núcleo e a tradução ocorre nos ribossomos.','Transcrição, tradução, RNA mensageiro, RNA transportador, RNA ribossômico'],
+['Genética','Genes, alelos e cromossomos','Um gene é uma região do material genético associada à produção de um RNA funcional ou produto gênico. Alelos são versões de uma sequência genética em determinado locus. Cromossomos organizam o DNA com proteínas e são distribuídos durante a divisão celular.','Genótipo, fenótipo, locus, alelos, cromossomos homólogos'],
+['Genética','Leis de Mendel','Os estudos de Gregor Mendel com ervilhas ajudaram a estabelecer princípios da hereditariedade. A segregação descreve a separação dos alelos durante a formação dos gametas. A distribuição independente se aplica a genes que não estão ligados, ou que se comportam como independentes durante a meiose.','Dominância, recessividade, segregação, distribuição independente'],
+['Genética','Mutações e variabilidade genética','Mutações são alterações no material genético. Podem surgir espontaneamente durante a replicação ou estar associadas a agentes mutagênicos. Seus efeitos variam: algumas não alteram a função, outras afetam características celulares e algumas podem contribuir para a diversidade hereditária.','Substituição, inserção, deleção, mutação gênica, variabilidade'],
+['Genética','Mitose e meiose','A mitose geralmente produz duas células-filhas com conjuntos cromossômicos equivalentes à célula original. A meiose envolve duas divisões celulares e reduz o número de cromossomos, produzindo células haploides. Na meiose, recombinação e distribuição dos cromossomos contribuem para a variabilidade genética.','Ciclo celular, cromátides, crossing-over, células haploides'],
+['Biologia molecular','Síntese de proteínas','A síntese proteica envolve a transcrição da informação genética em RNA e a tradução da sequência de códons em uma cadeia de aminoácidos. O dobramento da cadeia e modificações posteriores contribuem para a estrutura e função da proteína.','Código genético, códons, ribossomos, aminoácidos, dobramento'],
+['Evolução','Evolução biológica','Evolução biológica é a mudança nas características hereditárias das populações ao longo das gerações. Mutações, recombinação, seleção natural, deriva genética e fluxo gênico influenciam a frequência de variantes genéticas. A evolução explica a diversidade e a ancestralidade comum dos seres vivos.','População, adaptação, seleção natural, deriva genética, ancestralidade'],
+['Evolução','Seleção natural','A seleção natural ocorre quando diferenças hereditárias entre indivíduos estão associadas a diferenças no sucesso reprodutivo. Características vantajosas em determinado ambiente podem se tornar mais frequentes ao longo das gerações. O processo não possui objetivo ou direção previamente determinada.','Variação hereditária, aptidão, ambiente, reprodução diferencial'],
+['Evolução','Especiação','A especiação é o processo pelo qual linhagens evolutivas se tornam reprodutivamente isoladas. Barreiras geográficas, ecológicas, comportamentais e genéticas podem reduzir o fluxo gênico entre populações, favorecendo sua divergência.','Isolamento reprodutivo, especiação alopátrica, especiação simpátrica'],
+['Fisiologia','Sistema digestório','O sistema digestório transforma alimentos em moléculas que podem ser absorvidas e utilizadas pelo organismo. A digestão envolve processos mecânicos e químicos. Nutrientes são absorvidos principalmente no intestino delgado, enquanto o intestino grosso participa da absorção de água e da formação das fezes.','Boca, estômago, intestinos, enzimas, absorção de nutrientes'],
+['Fisiologia','Sistema circulatório','O sistema circulatório transporta gases, nutrientes, hormônios e resíduos. Em humanos, o coração impulsiona o sangue por circuitos pulmonar e sistêmico. Artérias, veias e capilares apresentam estruturas adaptadas às suas funções.','Coração, sangue, vasos, circulação pulmonar, circulação sistêmica'],
+['Fisiologia','Sistema respiratório','O sistema respiratório realiza trocas gasosas entre o ambiente e o sangue. Nos alvéolos pulmonares, oxigênio e dióxido de carbono difundem-se conforme gradientes de pressão parcial. A ventilação renova o ar nos pulmões.','Vias aéreas, alvéolos, difusão, ventilação, hemoglobina'],
+['Fisiologia','Sistema nervoso','O sistema nervoso recebe estímulos, integra informações e coordena respostas. Neurônios comunicam-se por sinais elétricos e químicos. O sistema nervoso central inclui encéfalo e medula espinhal; o periférico conecta essas estruturas ao restante do corpo.','Neurônios, sinapses, neurotransmissores, sistema central e periférico'],
+['Fisiologia','Sistema endócrino','O sistema endócrino utiliza hormônios para coordenar processos como crescimento, metabolismo, reprodução e equilíbrio interno. Glândulas e tecidos liberam mensageiros químicos que atuam em células com receptores apropriados.','Hormônios, hipófise, tireoide, pâncreas, suprarrenais, feedback'],
+['Botânica','Fotossíntese e nutrição vegetal','Plantas produzem moléculas orgânicas a partir de dióxido de carbono e água utilizando energia luminosa. A fotossíntese sustenta grande parte das cadeias alimentares e influencia a composição da atmosfera. Plantas também absorvem água e sais minerais pelas raízes.','Clorofila, estômatos, seiva, raízes, folhas, ciclo do carbono'],
+['Botânica','Tecidos vegetais','Plantas possuem tecidos meristemáticos, responsáveis pelo crescimento, e tecidos permanentes especializados. Xilema transporta água e sais minerais; floema transporta açúcares e outras substâncias orgânicas. Tecidos de revestimento protegem e regulam trocas com o ambiente.','Meristemas, epiderme, xilema, floema, parênquima'],
+['Botânica','Reprodução das plantas','Plantas apresentam diferentes estratégias reprodutivas. Briófitas e pteridófitas dependem de água para a movimentação dos gametas masculinos; gimnospermas e angiospermas produzem sementes. Nas angiospermas, flores participam da reprodução e frutos auxiliam a dispersão.','Alternância de gerações, pólen, sementes, flores, frutos'],
+['Zoologia','Classificação dos animais','Os animais são organismos eucariontes, multicelulares e heterotróficos. A classificação biológica procura representar relações evolutivas, utilizando características anatômicas, embrionárias e dados moleculares.','Poríferos, cnidários, moluscos, artrópodes, equinodermos, cordados'],
+['Zoologia','Vertebrados','Vertebrados são cordados que possuem coluna vertebral ou estruturas derivadas associadas ao eixo corporal. Incluem peixes, anfíbios, répteis, aves e mamíferos. Esses grupos apresentam adaptações variadas à vida aquática, terrestre e aérea.','Endoesqueleto, coluna vertebral, reprodução, termorregulação'],
+['Microbiologia','Bactérias e arqueias','Bactérias e arqueias são organismos procarióticos. Apresentam grande diversidade metabólica e ocupam praticamente todos os ambientes. Muitas espécies participam da decomposição, dos ciclos biogeoquímicos e de relações ecológicas; algumas podem causar doenças.','Procariontes, parede celular, metabolismo, microbiota, ciclos naturais'],
+['Microbiologia','Vírus','Vírus são agentes infecciosos acelulares formados por material genético envolto por estruturas proteicas e, em alguns casos, envelope lipídico. Dependem de células hospedeiras para produzir novas partículas virais. Sua classificação considera genoma, estrutura e estratégias de replicação.','Capsídeo, DNA ou RNA, envelope, hospedeiro, replicação'],
+['Ecologia','Ecossistemas','Ecossistemas incluem comunidades de organismos e os componentes físicos do ambiente, conectados por interações e fluxos de energia e matéria. Produtores, consumidores e decompositores participam das redes alimentares.','Habitat, nicho, comunidade, população, energia, matéria'],
+['Ecologia','Cadeias e teias alimentares','Cadeias alimentares representam transferências de matéria e energia entre organismos. Teias alimentares mostram várias conexões simultâneas. A energia disponível diminui ao longo dos níveis tróficos, enquanto a matéria circula nos ecossistemas.','Níveis tróficos, produtores, consumidores, decompositores'],
+['Ecologia','Ciclos biogeoquímicos','Água, carbono, nitrogênio e fósforo circulam entre atmosfera, hidrosfera, litosfera e seres vivos. Processos biológicos, químicos e geológicos mantêm esses ciclos e conectam ecossistemas terrestres e aquáticos.','Ciclo da água, carbono, nitrogênio, fósforo, decomposição'],
+['Ecologia','Biodiversidade e conservação','Biodiversidade abrange diversidade genética, de espécies e de ecossistemas. Sua conservação depende da proteção de habitats, redução da poluição, uso sustentável dos recursos e enfrentamento de ameaças como perda de habitat e espécies invasoras.','Diversidade genética, espécies ameaçadas, fragmentação, conservação']
+];
+
+const earthItems = [
+['Geologia','Estrutura interna da Terra','A Terra possui camadas com propriedades físicas e químicas distintas. A crosta e o manto superior rígido formam a litosfera, que se encontra fragmentada em placas tectônicas. Abaixo dela, o manto apresenta comportamento sólido em escalas curtas, mas pode fluir lentamente ao longo de milhões de anos. O núcleo externo é líquido e o núcleo interno é sólido, principalmente devido às condições de pressão.','Crosta, manto, núcleo externo, núcleo interno, litosfera, astenosfera'],
+['Geologia','Tectônica de placas','A litosfera está dividida em placas que se deslocam lentamente sobre o manto superior. Nas bordas divergentes, placas se afastam; nas convergentes, aproximam-se e podem ocorrer subducção ou colisão continental; nas transformantes, deslizam lateralmente. Esses processos participam da formação de montanhas, vulcões, fossas oceânicas e terremotos.','Limites divergentes, convergentes e transformantes; subducção; expansão oceânica'],
+['Geologia','Terremotos e ondas sísmicas','Terremotos ocorrem quando energia acumulada nas rochas é liberada rapidamente, gerando ondas sísmicas. Ondas P são compressivas e atravessam sólidos e líquidos; ondas S são transversais e não atravessam líquidos. A localização e análise das ondas ajudam a estudar a estrutura interna da Terra.','Hipocentro, epicentro, ondas P, ondas S, magnitude, intensidade'],
+['Geologia','Vulcanismo','Vulcões são manifestações da ascensão de magma e gases até a superfície. A composição do magma, sua temperatura e o teor de gases influenciam a viscosidade e o estilo eruptivo. O vulcanismo pode construir ilhas, planaltos e montanhas, além de modificar a paisagem.','Magma, lava, câmara magmática, erupção, rochas ígneas'],
+['Geologia','Rochas ígneas, sedimentares e metamórficas','Rochas ígneas se formam pelo resfriamento e solidificação do magma ou da lava. Rochas sedimentares resultam da deposição, compactação e cimentação de sedimentos ou de precipitação química e biológica. Rochas metamórficas se originam da transformação de rochas preexistentes sob pressão, temperatura e fluidos, sem fusão completa.','Ciclo das rochas, cristalização, sedimentação, metamorfismo'],
+['Geologia','Minerais e propriedades','Minerais são sólidos naturais, geralmente inorgânicos, com composição química e estrutura cristalina características. Podem ser identificados por propriedades como dureza, brilho, cor, traço, clivagem e densidade. Os minerais constituem os principais componentes das rochas.','Escala de Mohs, cristal, clivagem, fratura, brilho, traço'],
+['Geologia','Fósseis e tempo geológico','Fósseis são evidências preservadas de organismos ou de sua atividade no passado. A estratigrafia e métodos de datação relativa e absoluta permitem reconstruir a história geológica. O tempo geológico é dividido em éons, eras, períodos e épocas.','Fossilização, estratos, datação radiométrica, escala do tempo geológico'],
+['Climatologia','Atmosfera terrestre','A atmosfera é a camada gasosa que envolve a Terra. É composta principalmente por nitrogênio e oxigênio, além de argônio, dióxido de carbono, vapor de água e outros gases em menores concentrações. Ela participa do clima, protege contra parte da radiação solar e permite a manutenção de condições favoráveis à vida.','Troposfera, estratosfera, mesosfera, termosfera, exosfera'],
+['Climatologia','Tempo atmosférico e clima','Tempo atmosférico descreve as condições da atmosfera em um lugar e momento. Clima representa padrões estatísticos observados ao longo de períodos extensos. Temperatura, pressão, umidade, ventos e precipitação são variáveis fundamentais para compreender ambos.','Temperatura, pressão, umidade, precipitação, massas de ar'],
+['Climatologia','Efeito estufa natural','O efeito estufa é um processo físico natural no qual certos gases atmosféricos absorvem e emitem radiação infravermelha. Ele mantém a temperatura média da superfície mais elevada do que seria sem essa retenção de energia. O aumento da concentração de gases de efeito estufa por atividades humanas intensifica o aquecimento global.','Vapor de água, dióxido de carbono, metano, radiação infravermelha'],
+['Climatologia','Mudanças climáticas','O clima terrestre varia naturalmente, mas as atividades humanas aumentaram rapidamente as concentrações de gases de efeito estufa desde a era industrial. Isso provoca aquecimento global e altera padrões de precipitação, extremos climáticos, oceanos e ecossistemas. A análise climática utiliza medições, registros históricos e modelos numéricos.','Aquecimento global, emissões, mitigação, adaptação, evidências climáticas'],
+['Oceanografia','Oceanos e mares','Os oceanos cobrem a maior parte da superfície terrestre e armazenam grande quantidade de calor e carbono. São ambientes dinâmicos, com circulação de águas, marés, ondas e ecossistemas diversos. A oceanografia investiga seus aspectos físicos, químicos, geológicos e biológicos.','Pacífico, Atlântico, Índico, Antártico, Ártico, circulação oceânica'],
+['Oceanografia','Correntes oceânicas','Correntes oceânicas são movimentos relativamente persistentes de massas de água, impulsionados por ventos, diferenças de densidade, rotação da Terra e configuração dos continentes. Elas redistribuem calor, nutrientes e organismos, influenciando o clima regional e global.','Circulação superficial, circulação termohalina, efeito de Coriolis'],
+['Oceanografia','Marés e ondas','As marés são variações periódicas do nível do mar relacionadas principalmente à atração gravitacional da Lua e do Sol. Ondas oceânicas transferem energia pela superfície da água, sendo frequentemente geradas pelo vento. Tsunamis são ondas de grande comprimento associadas a deslocamentos repentinos de água.','Marés de sizígia e quadratura, ondas, tsunami, gravidade'],
+['Hidrologia','Ciclo da água','A água circula continuamente entre oceanos, atmosfera, continentes e seres vivos. Evaporação e transpiração transferem água para a atmosfera; condensação forma nuvens; precipitação devolve água à superfície. Infiltração e escoamento alimentam aquíferos, rios e lagos.','Evaporação, transpiração, condensação, precipitação, infiltração'],
+['Hidrologia','Rios e bacias hidrográficas','Uma bacia hidrográfica é uma área drenada por um rio principal e seus afluentes. O relevo, o clima, a vegetação e o uso do solo influenciam o volume e a qualidade da água. Rios transportam sedimentos e nutrientes e modificam continuamente os ambientes fluviais.','Nascente, afluente, foz, divisor de águas, vazão, drenagem'],
+['Hidrologia','Águas subterrâneas e aquíferos','Águas subterrâneas ocupam poros e fraturas de rochas e sedimentos. Aquíferos são formações geológicas capazes de armazenar e transmitir água. Sua recarga depende de infiltração, e sua conservação exige controle da extração e prevenção de contaminações.','Porosidade, permeabilidade, zona saturada, recarga, lençol freático'],
+['Geografia física','Relevo e formação de paisagens','O relevo resulta da interação entre processos internos, como tectonismo e vulcanismo, e processos externos, como intemperismo, erosão, transporte e sedimentação. O clima, a água, o vento, o gelo e os organismos participam da transformação das paisagens.','Montanhas, planaltos, planícies, depressões, erosão, intemperismo'],
+['Geografia física','Solos e sua formação','O solo se forma pela alteração de rochas e pela ação de organismos, clima, relevo e tempo. É composto por partículas minerais, matéria orgânica, água, ar e organismos. Suas propriedades influenciam a vegetação, a agricultura, a infiltração e os ciclos de nutrientes.','Horizontes do solo, textura, estrutura, matéria orgânica, fertilidade'],
+['Geografia física','Biomas brasileiros','O Brasil possui grande diversidade de biomas, incluindo Amazônia, Cerrado, Caatinga, Mata Atlântica, Pantanal e Pampa. Cada um apresenta condições climáticas, tipos de vegetação, fauna e processos ecológicos próprios. A conservação depende do conhecimento das pressões ambientais e das características regionais.','Biodiversidade, clima, vegetação, conservação, uso do solo'],
+['Meio ambiente','Recursos naturais e sustentabilidade','Recursos naturais incluem água, solo, minerais, biodiversidade e fontes de energia. Sustentabilidade envolve considerar limites ecológicos, justiça social e viabilidade econômica. Eficiência, economia circular, conservação, restauração e planejamento territorial ajudam a reduzir impactos.','Recursos renováveis, não renováveis, circularidade'],
+['Terra e espaço','A Terra no Sistema Solar','A Terra é o terceiro planeta a partir do Sol e orbita dentro da zona habitável solar, mas sua habitabilidade depende de muitos fatores além da distância. A inclinação do eixo e a órbita contribuem para as estações; a rotação produz a alternância de dia e noite.','Órbita, rotação, inclinação axial, estações'],
+['Terra e espaço','Lua, eclipses e marés','A Lua orbita a Terra e apresenta fases devido à geometria de iluminação pelo Sol. Eclipses solares ocorrem quando a Lua passa entre Terra e Sol; eclipses lunares ocorrem quando a Lua atravessa a sombra terrestre. A gravidade lunar e solar participa das marés.','Fases, umbra, penumbra, marés']
+];
+
+function renderCatalog(items,container,searchId,typeId,countId) {
+  const q = (document.getElementById(searchId).value || '').toLocaleLowerCase('pt-BR');
+  const t = document.getElementById(typeId).value;
+
+  const list = items.map((x,i) => ({x,i})).filter(o =>
+    (t === 'all' || o.x[0] === t) &&
+    o.x.join(' ').toLocaleLowerCase('pt-BR').includes(q)
+  );
+
+  document.getElementById(countId).textContent =
+    `${list.length} de ${items.length} conteúdos encontrados`;
+
+  document.getElementById(container).innerHTML = list.map(o => `
+    <article class="catalog-card">
+      <span class="tagline">${o.x[0]}</span>
+      <h3>${o.x[1]}</h3>
+      <p>${o.x[2].slice(0,190)}${o.x[2].length > 190 ? '…' : ''}</p>
+      <button class="btn" data-catalog-detail="${o.i}">Explorar conteúdo</button>
+    </article>
+  `).join('') || '<div class="empty-state">Nenhum resultado. Tente outro termo.</div>';
+}
+
+function bindCatalog(items,container,searchId,typeId,countId) {
+  const render = () => renderCatalog(items,container,searchId,typeId,countId);
+
+  document.getElementById(searchId).addEventListener('input',render);
+  document.getElementById(typeId).addEventListener('change',render);
+
+  document.getElementById(container).addEventListener('click',e => {
+    const b = e.target.closest('[data-catalog-detail]');
+    if (!b) return;
+
+    const x = items[+b.dataset.catalogDetail];
+
+    modal(x[1],`
+      <div class="detail-copy">
+        <span class="pill">${x[0]}</span>
+        <p>${x[2]}</p>
+        <h4>Dados e pontos de estudo</h4>
+        <p>${x[3]}</p>
+        <h4>Como aprofundar</h4>
+        <p>Compare este tema com outros registros do atlas, consulte livros didáticos e procure dados de instituições científicas e observatórios. Diferencie fatos observacionais, modelos teóricos e hipóteses ainda em investigação.</p>
+      </div>
+      <button class="btn primary" id="saveAtlasFavorite">☆ Salvar nos favoritos</button>
+    `);
+
+    $('#saveAtlasFavorite').onclick = () => {
+      addFavorite('atlas',x[1],x[1]);
+      toast('Conteúdo adicionado aos favoritos.');
+    };
+  });
+
+  render();
+}
+
+bindCatalog(astroItems,'astroCatalog','astroSearch','astroType','astroCount');
+bindCatalog(bioItems,'bioCatalog','bioSearch','bioType','bioCount');
+bindCatalog(earthItems,'earthCatalog','earthSearch','earthType','earthCount');
+
+const questions = [
+['Qual é a unidade de força no Sistema Internacional?',['Joule','Newton','Watt','Pascal'],1,'A força é medida em newtons (N).'],
+['Qual partícula possui carga elétrica negativa?',['Próton','Nêutron','Elétron','Fóton'],2,'O elétron possui carga elétrica negativa.'],
+['Qual é o símbolo químico do ouro?',['Ag','Au','Fe','O'],1,'Au vem do nome latino aurum.'],
+['Qual organela está associada à produção de ATP na respiração celular?',['Ribossomo','Mitocôndria','Lisossomo','Complexo golgiense'],1,'A mitocôndria é central na respiração celular aeróbia.'],
+['Qual planeta é conhecido por seus anéis mais evidentes?',['Marte','Vênus','Saturno','Mercúrio'],2,'Saturno possui um sistema de anéis muito destacado.'],
+['Qual gás é absorvido pelas plantas na fotossíntese?',['Oxigênio','Nitrogênio','Dióxido de carbono','Hidrogênio'],2,'O CO₂ é uma das matérias-primas da fotossíntese.'],
+['Qual é a fórmula da água?',['CO₂','H₂O','O₂','NaCl'],1,'A molécula de água possui dois átomos de hidrogênio e um de oxigênio.'],
+['Qual camada externa rígida da Terra é fragmentada em placas?',['Núcleo externo','Litosfera','Núcleo interno','Atmosfera'],1,'A litosfera inclui a crosta e a porção superior rígida do manto.']
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let answered = false;
+
+function renderQuiz() {
+  const q = questions[quizIndex % questions.length];
+  $('#quizQuestion').textContent = q[0];
+
+  $('#quizOptions').innerHTML = q[1].map((o,i) => `
+    <button class="quick-item quiz-option" data-answer="${i}">
+      <span>${String.fromCharCode(65+i)}</span>
+      <b>${o}</b>
+    </button>
+  `).join('');
+
+  $('#quizFeedback').style.display = 'none';
+  $('#nextQuiz').disabled = true;
+  answered = false;
+}
+
+$('#quizOptions').onclick = e => {
+  const b = e.target.closest('[data-answer]');
+  if (!b || answered) return;
+
+  answered = true;
+
+  const q = questions[quizIndex % questions.length];
+  const correct = +b.dataset.answer === q[2];
+
+  if (correct) quizScore++;
+
+  $$('.quiz-option').forEach((x,i) => {
+    x.style.borderColor =
+      i === q[2] ? '#5ee0ad' :
+      i === +b.dataset.answer ? '#ff758c' :
+      'var(--line)';
+  });
+
+  $('#quizFeedback').style.display = 'block';
+  $('#quizFeedback').textContent =
+    (correct ? 'Muito bem! ' : 'Vamos aprender: ') + q[3];
+
+  $('#nextQuiz').disabled = false;
+
+  store.set('quizScore',quizScore + store.get('quizScore',0));
+  updateQuizProgress();
+};
+
+$('#nextQuiz').onclick = () => {
+  quizIndex++;
+  renderQuiz();
+};
+
+function updateQuizProgress() {
+  const n = store.get('quizScore',0);
+  $('#quizProgressText').textContent =
+    `${n} respostas corretas acumuladas nesta sessão e anteriores.`;
+  $('#quizProgress').style.width = `${Math.min(100,n*10)}%`;
+}
+
+renderQuiz();
+updateQuizProgress();
+
+$('#calcForce').onclick = () => {
+  const m = Number($('#forceMass').value);
+  const a = Number($('#forceAccel').value);
+
+  if (m < 0 || a < 0 || !Number.isFinite(m+a)) {
+    $('#forceResult').textContent = 'Informe valores válidos.';
+    return;
+  }
+
+  $('#forceResult').textContent = `Força resultante: ${(m*a).toFixed(2)} N`;
+};
+
+$('#calcEnergy').onclick = () => {
+  const m = Number($('#energyMass').value);
+  const v = Number($('#energyVelocity').value);
+
+  if (m < 0 || v < 0 || !Number.isFinite(m+v)) {
+    $('#energyResult').textContent = 'Informe valores válidos.';
+    return;
+  }
+
+  $('#energyResult').textContent =
+    `Energia cinética: ${(0.5*m*v*v).toFixed(2)} J`;
+};
+
+$('#runMotion').onclick = () => {
+  const v = Number($('#simVelocity').value);
+  const a = Number($('#simAcceleration').value);
+  const t = Number($('#simTime').value);
+
+  if (!Number.isFinite(v+a+t) || t < 0) {
+    $('#motionResult').textContent = 'Informe valores válidos.';
+    return;
+  }
+
+  const finalVelocity = v+a*t;
+  const distance = v*t+0.5*a*t*t;
+
+  $('#motionResult').innerHTML = `
+    <b>Resultado da simulação</b>
+    <p>Velocidade final: ${finalVelocity.toFixed(2)} m/s</p>
+    <p>Deslocamento: ${distance.toFixed(2)} m</p>
+    <p>Tempo: ${t.toFixed(2)} s</p>
+  `;
+};
+
+$('#calcMolar').onclick = () => {
+  const n = Number($('#molAmount').value);
+  const v = Number($('#molVolume').value);
+
+  if (n < 0 || v <= 0 || !Number.isFinite(n+v)) {
+    $('#molarResult').textContent = 'Informe valores válidos e volume maior que zero.';
+    return;
+  }
+
+  $('#molarResult').textContent =
+    `Concentração molar: ${(n/v).toFixed(4)} mol/L`;
+};
+
+$('#calcMolarMass').onclick = () => {
+  const values = $('#molarMasses').value.split(',').map(Number);
+
+  if (!values.length || values.some(x => !Number.isFinite(x) || x < 0)) {
+    $('#molarMassResult').textContent = 'Informe massas válidas separadas por vírgula.';
+    return;
+  }
+
+  $('#molarMassResult').textContent =
+    `Massa molar total: ${values.reduce((a,b) => a+b,0).toFixed(3)} g/mol`;
+};
+
+$('#calcDensity').onclick = () => {
+  const m = Number($('#densityMass').value);
+  const v = Number($('#densityVolume').value);
+
+  if (m < 0 || v <= 0 || !Number.isFinite(m+v)) {
+    $('#densityResult').textContent = 'Informe valores válidos e volume maior que zero.';
+    return;
+  }
+
+  $('#densityResult').textContent =
+    `Densidade: ${(m/v).toFixed(3)} g/cm³`;
+};
+
+$('#convertTemp').onclick = () => {
+  const c = Number($('#celsius').value);
+
+  if (!Number.isFinite(c)) {
+    $('#tempResult').textContent = 'Informe uma temperatura válida.';
+    return;
+  }
+
+  const f = c*9/5+32;
+  const k = c+273.15;
+
+  $('#tempResult').textContent =
+    `${c.toFixed(2)} °C = ${f.toFixed(2)} °F = ${k.toFixed(2)} K`;
+};
+
+$('#calcPH').onclick = () => {
+  const h = Number($('#phValue').value);
+
+  if (h <= 0 || !Number.isFinite(h)) {
+    $('#phResult').textContent = 'Informe uma concentração positiva.';
+    return;
+  }
+
+  const ph = -Math.log10(h);
+  let type = ph < 7 ? 'ácida' : ph > 7 ? 'básica' : 'neutra';
+
+  $('#phResult').textContent =
+    `pH aproximado: ${ph.toFixed(2)}. Solução ${type}.`;
+};
+
+$('#calcSpeed').onclick = () => {
+  const d = Number($('#distance').value);
+  const t = Number($('#time').value);
+
+  if (d < 0 || t <= 0 || !Number.isFinite(d+t)) {
+    $('#speedResult').textContent = 'Informe valores válidos e tempo maior que zero.';
+    return;
+  }
+
+  $('#speedResult').textContent =
+    `Velocidade média: ${(d/t).toFixed(2)} m/s`;
+};
+
+function renderLibrary() {
+  const lessons = [
+    ['Física','As leis de Newton','As leis de Newton descrevem relações entre força e movimento. A primeira lei, também chamada de princípio da inércia, afirma que um corpo mantém seu estado de repouso ou movimento retilíneo uniforme quando a força resultante é nula. A segunda lei relaciona força resultante, massa e aceleração. A terceira lei descreve pares de forças de ação e reação que atuam em corpos diferentes.','Inércia, força resultante, massa, aceleração, ação e reação'],
+    ['Física','Energia e conservação','Energia é uma grandeza associada à capacidade de produzir transformações. Ela pode aparecer como energia cinética, potencial, térmica, química, elétrica e radiante. Em sistemas isolados, a energia total se conserva, embora possa ser transferida ou transformada.','Energia cinética, potencial, trabalho, potência, conservação'],
+    ['Física','Gravitação universal','A gravitação é a interação atrativa entre corpos com massa. Na descrição newtoniana, a força gravitacional depende das massas e diminui com o quadrado da distância entre seus centros. A relatividade geral descreve a gravidade como manifestação da geometria do espaço-tempo.','Massa, órbita, campo gravitacional, relatividade geral'],
+    ['Física','Ondas e som','Ondas transportam energia e informação sem necessariamente transportar matéria de forma líquida. Ondas mecânicas precisam de um meio material, enquanto ondas eletromagnéticas podem se propagar no vácuo. O som é uma onda mecânica que se propaga em meios materiais.','Frequência, amplitude, comprimento de onda, velocidade, ressonância'],
+    ['Química','Estrutura do átomo','O átomo possui um núcleo formado por prótons e nêutrons e uma região eletrônica descrita por orbitais. O número de prótons define o elemento químico. A distribuição eletrônica influencia as propriedades e a reatividade dos átomos.','Prótons, nêutrons, elétrons, isótopos, orbitais'],
+    ['Química','Ligações químicas','Ligações químicas são interações que mantêm átomos associados. Ligações iônicas envolvem atração entre íons; ligações covalentes envolvem compartilhamento de pares de elétrons; ligações metálicas envolvem elétrons deslocalizados em estruturas metálicas.','Ligação iônica, covalente, metálica, eletronegatividade'],
+    ['Química','Reações químicas','Reações químicas transformam reagentes em produtos por reorganização de átomos e ligações. A equação química representa as proporções entre as substâncias. Em sistemas fechados, a massa total se conserva, conforme a conservação dos átomos.','Reagentes, produtos, balanceamento, estequiometria'],
+    ['Química','Ácidos, bases e pH','O pH é uma escala relacionada à atividade dos íons hidrogênio em solução. Em soluções aquosas diluídas, a 25 °C, valores abaixo de 7 são geralmente ácidos, 7 é neutro e acima de 7 é básico. A definição rigorosa depende da atividade química.','pH, pOH, ácidos, bases, neutralização, indicadores'],
+    ['Astronomia','Nascimento e evolução das estrelas','Estrelas se formam em nuvens de gás e poeira que colapsam gravitacionalmente. Quando o núcleo atinge condições adequadas, inicia-se a fusão nuclear. A massa inicial determina grande parte da evolução, da duração da fase estável e do destino final da estrela.','Nebulosas, protoestrelas, sequência principal, gigantes, remanescentes'],
+    ['Astronomia','Ciclo de vida do Sol','O Sol está na sequência principal e transforma hidrogênio em hélio no núcleo. Em bilhões de anos, o hidrogênio central diminuirá e o Sol se expandirá para uma fase de gigante vermelha. Posteriormente, perderá suas camadas externas e deixará uma anã branca.','Fusão nuclear, gigante vermelha, nebulosa planetária, anã branca'],
+    ['Astronomia','Buracos negros','Buracos negros são regiões do espaço-tempo delimitadas por um horizonte de eventos, além do qual sinais não conseguem escapar para observadores distantes. Podem surgir do colapso de estrelas massivas e também crescer por acreção e fusões.','Horizonte de eventos, acreção, singularidade, ondas gravitacionais'],
+    ['Astronomia','Galáxias e estrutura cósmica','Galáxias são sistemas gravitacionalmente ligados de estrelas, gás, poeira e matéria escura. Podem apresentar formas espirais, elípticas ou irregulares. Em escalas maiores, galáxias se organizam em grupos, aglomerados, superaglomerados e filamentos cósmicos.','Galáxias espirais, elípticas, grupos, aglomerados, rede cósmica'],
+    ['Biologia','Teoria da evolução','A evolução explica como populações mudam ao longo das gerações. A seleção natural é um dos mecanismos, ao lado de mutação, deriva genética e fluxo gênico. A teoria moderna integra genética, paleontologia, ecologia e outras áreas.','Seleção natural, ancestralidade comum, adaptação, variabilidade'],
+    ['Biologia','O corpo humano','O corpo humano é organizado em níveis, de moléculas e células a tecidos, órgãos e sistemas. Sistemas nervoso, endócrino, circulatório, respiratório, digestório, urinário, locomotor e imunológico atuam de forma integrada para manter a homeostase.','Homeostase, tecidos, órgãos, sistemas, integração fisiológica'],
+    ['Biologia','Ecologia e ecossistemas','A ecologia estuda as relações entre organismos e ambiente. Populações interagem em comunidades, formando ecossistemas com fluxo de energia e ciclos de matéria. Alterações ambientais podem modificar habitats, relações ecológicas e biodiversidade.','População, comunidade, habitat, nicho, cadeia alimentar'],
+    ['Ciências da Terra','A história geológica da Terra','A Terra formou-se há aproximadamente 4,54 bilhões de anos. Sua história inclui diferenciação interna, formação dos oceanos, mudanças atmosféricas, tectônica de placas e evolução da vida. Rochas, minerais e fósseis preservam registros desses processos.','Tempo geológico, formação planetária, fósseis, tectônica'],
+    ['Ciências da Terra','Placas tectônicas','A teoria da tectônica de placas explica a movimentação da litosfera e muitos processos geológicos. A criação e destruição de litosfera oceânica, a colisão de continentes e o deslizamento lateral de placas modificam a superfície terrestre.','Subducção, dorsais oceânicas, falhas, terremotos'],
+    ['Ciências da Terra','O clima terrestre','O clima resulta da interação entre energia solar, atmosfera, oceanos, superfície continental, gelo e biosfera. A distribuição desigual de energia e a circulação atmosférica e oceânica produzem diferentes zonas climáticas.','Balanço energético, circulação, precipitação, temperatura'],
+    ['Ciências da Terra','Água no planeta','A água é essencial aos processos geológicos, climáticos e biológicos. Ela circula entre oceanos, atmosfera, continentes e seres vivos por evaporação, condensação, precipitação, infiltração e escoamento.','Ciclo hidrológico, aquíferos, rios, oceanos'],
+    ['Matemática','Notação científica','A notação científica representa números como um produto entre um valor de 1 até menos de 10 e uma potência de dez. Ela facilita a escrita de quantidades muito grandes ou muito pequenas, comuns na astronomia, física e química.','Potências de dez, ordem de grandeza, algarismos significativos']
+  ];
+
+  const q = ($('#librarySearch').value || '').toLowerCase();
+
+  const list = lessons.filter(x => x.join(' ').toLowerCase().includes(q));
+
+  $('#libraryList').innerHTML = list.map((x,i) => `
+    <article class="catalog-card">
+      <span class="tagline">${x[0]}</span>
+      <h3>${x[1]}</h3>
+      <p>${x[2].slice(0,180)}...</p>
+      <button class="btn" data-lesson="${i}">Ler material completo</button>
+    </article>
+  `).join('') || '<div class="empty-state">Nenhum material encontrado.</div>';
+
+  $('#libraryList').querySelectorAll('[data-lesson]').forEach(btn => {
+    btn.onclick = () => {
+      const x = list[+btn.dataset.lesson];
+      modal(x[1],`
+        <div class="detail-copy">
+          <span class="pill">${x[0]}</span>
+          <p>${x[2]}</p>
+          <h4>Conceitos importantes</h4>
+          <p>${x[3]}</p>
+          <h4>Para aprofundar</h4>
+          <p>Estude o tema relacionando-o com observações, experimentos seguros, modelos científicos e evidências. Procure livros didáticos e materiais de instituições científicas para ampliar o conteúdo.</p>
+        </div>
+        <button class="btn primary" id="saveLesson">☆ Salvar nos favoritos</button>
+      `);
+
+      $('#saveLesson').onclick = () => {
+        addFavorite('biblioteca',x[1],x[1]);
+        updateStats();
+        toast('Material salvo nos favoritos!');
+      };
+    };
+  });
+}
+
+$('#librarySearch').addEventListener('input',renderLibrary);
+renderLibrary();
+
+function renderNotes() {
+  const notes = store.get('notes');
+
+  $('#notesList').innerHTML = notes.length ? notes.slice().reverse().map((n,i) => `
+    <div class="note">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <h4>${safe(n.title)}</h4>
+        <span class="pill">${safe(n.area)}</span>
+      </div>
+      <p>${safe(n.body)}</p>
+      <small class="muted">${safe(n.date)}</small>
+      <button class="btn danger" data-delete-note="${notes.length-1-i}" style="margin-top:9px">Excluir</button>
+    </div>
+  `).join('') : '<div class="empty-state">Nenhum registro salvo ainda.</div>';
+
+  updateStats();
+}
+
+$('#noteForm').onsubmit = e => {
+  e.preventDefault();
+
+  const notes = store.get('notes');
+
+  notes.push({
+    title:$('#noteTitle').value,
+    area:$('#noteArea').value,
+    body:$('#noteBody').value,
+    date:new Date().toLocaleString('pt-BR')
+  });
+
+  store.set('notes',notes);
+  e.target.reset();
+  renderNotes();
+  toast('Registro científico salvo!');
+};
+
+$('#notesList').onclick = e => {
+  const b = e.target.closest('[data-delete-note]');
+  if (!b) return;
+
+  const notes = store.get('notes');
+  notes.splice(+b.dataset.deleteNote,1);
+  store.set('notes',notes);
+  renderNotes();
+};
+
+function renderPosts() {
+  const posts = store.get('posts');
+
+  $('#postsList').innerHTML = posts.length ? posts.slice().reverse().map(p => `
+    <div class="note">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <h4>${safe(p.title)}</h4>
+        <span class="pill">${safe(p.area)}</span>
+      </div>
+      <p>${safe(p.body)}</p>
+      <small class="muted">Por ${safe(p.author || 'Pesquisador')} • ${safe(p.date)}</small>
+    </div>
+  `).join('') : '<div class="empty-state">Ainda não há ideias publicadas neste dispositivo.</div>';
+}
+
+$('#postForm').onsubmit = e => {
+  e.preventDefault();
+
+  const posts = store.get('posts');
+
+  posts.push({
+    title:$('#postTitle').value,
+    area:$('#postArea').value,
+    body:$('#postBody').value,
+    author:$('#postAuthor').value,
+    date:new Date().toLocaleDateString('pt-BR')
+  });
+
+  store.set('posts',posts);
+  e.target.reset();
+  renderPosts();
+  toast('Ideia publicada localmente!');
+};
+
+function addFavorite(type,id,label) {
+  const fav = store.get('favorites');
+
+  if (!fav.some(x => x.type === type && String(x.id) === String(id))) {
+    fav.push({type,id,label});
+    store.set('favorites',fav);
+  }
+}
+
+function renderFavorites() {
+  const f = store.get('favorites');
+
+  $('#favoritesList').innerHTML = f.length ? f.map((x,i) => `
+    <div class="quick-item">
+      <span>☆</span>
+      <div style="flex:1">
+        <b>${safe(x.label)}</b>
+        <small>${safe(x.type)}</small>
+      </div>
+      <button class="btn danger" data-remove-fav="${i}">Remover</button>
+    </div>
+  `).join('') : '<div class="empty-state">Sua coleção está vazia. Abra um elemento químico, planeta ou conteúdo e adicione aos favoritos.</div>';
+}
+
+$('#favoritesList').onclick = e => {
+  const b = e.target.closest('[data-remove-fav]');
+  if (!b) return;
+
+  const f = store.get('favorites');
+  f.splice(+b.dataset.removeFav,1);
+  store.set('favorites',f);
+  renderFavorites();
+  updateStats();
+};
+
+function loadProfile() {
+  const p = store.get('profile',{});
+
+  $('#profileName').value = p.name || '';
+  $('#profileInterest').value = p.interest || 'Ciências em geral';
+  $('#profileBio').value = p.bio || '';
+
+  const name = p.name || 'Explorador(a)';
+
+  $('#profileNameDisplay').textContent = name;
+  $('#profileBioDisplay').textContent = p.bio || 'Curioso(a) pelo universo da ciência.';
+  $('#profileAvatar').textContent = name[0].toUpperCase();
+  $('#avatarTop').textContent = name[0].toUpperCase();
+}
+
+$('#profileForm').onsubmit = e => {
+  e.preventDefault();
+
+  store.set('profile',{
+    name:$('#profileName').value,
+    interest:$('#profileInterest').value,
+    bio:$('#profileBio').value
+  });
+
+  loadProfile();
+  toast('Perfil salvo neste navegador!');
+};
+
+loadProfile();
+
+$('#clearData').onclick = () => {
+  if (confirm('Tem certeza? Isso apagará registros, favoritos, perfil e publicações salvos neste navegador.')) {
+    Object.keys(localStorage)
+      .filter(k => k.startsWith('sv_'))
+      .forEach(k => localStorage.removeItem(k));
+
+    location.reload();
+  }
+};
+
+$('#globalSearch').addEventListener('keydown',e => {
+  if (e.key !== 'Enter') return;
+
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) return;
+
+  const el = elements.find(x =>
+    x.name.toLowerCase().includes(q) ||
+    x.s.toLowerCase() === q ||
+    String(x.z) === q
+  );
+
+  if (el) {
+    showPage('chemistry');
+    $('#elementSearch').value = el.name;
+    $('#elementFilter').value = 'all';
+    renderPeriodic();
+    showElement(el);
+    return;
+  }
+
+  const p = planets.find(x => x[0].toLowerCase().includes(q));
+
+  if (p) {
+    showPage('astronomy');
+    const idx = planets.indexOf(p);
+    $$('[data-planet]')[idx].click();
+    return;
+  }
+
+  const lesson = q;
+  if (lesson) {
+    showPage('library');
+    $('#librarySearch').value = q;
+    renderLibrary();
+    return;
+  }
+
+  toast('Nenhum resultado encontrado. Tente outro termo.');
+});
+
+$('#randomBtn').onclick = () => {
+  const picks = [
+    'A luz viaja no vácuo a aproximadamente 299.792 km/s.',
+    'O número atômico corresponde ao número de prótons no núcleo.',
+    'Júpiter é o maior planeta do Sistema Solar.',
+    'A água tem densidade máxima próxima de 4 °C em condições usuais.',
+    'As placas tectônicas fazem parte da litosfera.',
+    'A fotossíntese transforma energia luminosa em energia química.'
+  ];
+
+  modal('Descoberta aleatória',`
+    <div style="font-size:30px;margin:10px 0">✧</div>
+    <p style="font-size:16px;line-height:1.7">${picks[Math.floor(Math.random()*picks.length)]}</p>
+    <p class="muted">Continue explorando para descobrir mais.</p>
+  `);
+};
+
+$('#themeInfo').onclick = () => {
+  modal('Sobre o SCIENCEVERSE',`
+    <p>Uma plataforma educacional demonstrativa para explorar conceitos científicos por meio de conteúdos, calculadoras, simuladores e registros de pesquisa.</p>
+    <p><b>Importante:</b> cálculos e simulações são modelos didáticos. Confira dados científicos em fontes confiáveis antes de utilizá-los em trabalhos ou pesquisas.</p>
+  `);
+};
+
+renderNotes();
+renderPosts();
+renderFavorites();
+updateStats();
+</script>
+</body>
+</html>
